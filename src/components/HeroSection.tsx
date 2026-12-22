@@ -1,0 +1,295 @@
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  PlayCircle,
+  Star,
+  Calendar,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  Download,
+} from 'lucide-react';
+import {
+  TRUST_STATS,
+  HIRING_PARTNERS,
+  MEDIA_MENTIONS,
+  CourseId,
+} from '../data/instituteData';
+import { ModalType } from './Navbar';
+
+interface HeroSectionProps {
+  onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
+  const [quickPhone, setQuickPhone] = useState('');
+  const [quickCourse, setQuickCourse] = useState<CourseId>('digital-marketing');
+  const [quickSubmitted, setQuickSubmitted] = useState(false);
+
+  const handleQuickSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (quickPhone.trim().length >= 8) {
+      setQuickSubmitted(true);
+    }
+  };
+
+  return (
+    <div id="top">
+      {/* Digital Scholar-style High-Conversion Split Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF4] via-white to-white pt-10 pb-14 lg:pt-14 lg:pb-20">
+        {/* Subtle decorative warm glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-amber-300/15 blur-3xl"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Content Column */}
+            <div className="lg:col-span-7">
+              {/* Digital Scholar-style Rating & Mode Pill */}
+              <div className="inline-flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200/90 rounded-full px-3.5 py-1.5 mb-5">
+                <span className="inline-flex items-center gap-1 text-amber-600 font-bold text-xs">
+                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                  4.8 / 5 Google Rating
+                </span>
+                <span className="text-slate-300">|</span>
+                <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-amber-600" />
+                  Pan-India Live Online &amp; Offline Campuses
+                </span>
+              </div>
+
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-[#0B1221] leading-[1.12] tracking-tight">
+                India&apos;s Agency-Style Institute for{' '}
+                <span className="relative inline-block">
+                  <span className="relative z-10">Digital Marketing</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-1 left-0 w-full h-3 bg-[#FACC15]/60 -z-0 rounded-sm"
+                  />
+                </span>
+                , AI Tools, Design &amp; Video.
+              </h1>
+
+              <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                Stop learning from outdated slides. Join{' '}
+                <strong className="text-slate-900">Yellow Learning&apos;s</strong> specialized,
+                separate career courses built around real agency workflows, live client campaigns,
+                modern AI automation, and verifiable portfolios.
+              </p>
+
+              {/* Proof Bullet Grid */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+                {[
+                  '4 Dedicated Standalone Career Tracks',
+                  'Live Ad-Spend & Production Labs',
+                  '100% Live Mentor-Led Agency Pods',
+                  '400+ Hiring Partners & Freelance Prep',
+                ].map((point) => (
+                  <div key={point} className="flex items-center gap-2.5 text-sm font-medium text-slate-800">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Dual Primary CTAs (Digital Scholar Pattern) */}
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('apply', 'digital-marketing')}
+                  className="inline-flex items-center justify-center gap-2 bg-[#0B1221] hover:bg-slate-800 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-slate-900/15 transition-all cursor-pointer"
+                >
+                  Join Next Cohort
+                  <ArrowRight className="w-4 h-4 text-amber-400" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('demo', 'digital-marketing')}
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-[#0B1221] border-2 border-slate-200 hover:border-amber-400 font-bold text-sm sm:text-base px-5 py-3.5 rounded-xl transition-all cursor-pointer"
+                >
+                  <PlayCircle className="w-5 h-5 text-amber-600" />
+                  Watch Free Live Class
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('brochure', 'digital-marketing')}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-amber-700 px-2 py-2 transition-colors cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  Syllabus PDF
+                </button>
+              </div>
+
+              {/* Next Batch Micro-Strip */}
+              <div className="mt-6 inline-flex flex-wrap items-center gap-4 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
+                  <Calendar className="w-4 h-4 text-amber-600" />
+                  Next Digital Marketing Cohort: 12 Jan 2027
+                </span>
+                <span className="hidden sm:inline text-slate-300">&bull;</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+                  <ShieldCheck className="w-4 h-4" />
+                  0% No-Cost EMI Available
+                </span>
+              </div>
+            </div>
+
+            {/* Right Visual Showcase + Inline Callback Card */}
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-[#0B1221]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src="/images/hero-studio.jpg"
+                    alt="Yellow Learning learners collaborating with a mentor inside a modern agency-style studio"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1221] via-[#0B1221]/25 to-transparent" />
+
+                  {/* Play Preview Button Overlay */}
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('demo', 'digital-marketing')}
+                    aria-label="Play Yellow Learning campus and live cohort preview"
+                    className="absolute top-4 right-4 inline-flex items-center gap-2 bg-white/95 hover:bg-amber-400 text-[#0B1221] font-bold text-xs px-3.5 py-2 rounded-full shadow-lg transition-colors cursor-pointer"
+                  >
+                    <PlayCircle className="w-4 h-4 text-amber-600" />
+                    Inside Yellow Learning
+                  </button>
+
+                  {/* Bottom Photo Caption Badge */}
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-white">
+                    <div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                        <Sparkles className="w-3 h-3" />
+                        Agency-Pod Model
+                      </span>
+                      <p className="text-xs sm:text-sm font-semibold text-white">
+                        Live Campaigns, AI Workflows &amp; Studio Reviews
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Inline Instant Callback / Brochure Strip (Digital Scholar CRO Pattern) */}
+                <div className="p-5 bg-[#0B1221] text-white">
+                  <div className="flex items-center justify-between mb-3">
+                    <h2 className="font-display font-bold text-sm text-white">
+                      Get Free Course Brochure &amp; Fee Breakdown
+                    </h2>
+                    <span className="text-[11px] font-semibold text-amber-400">2-Min Callback</span>
+                  </div>
+
+                  {quickSubmitted ? (
+                    <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/40 p-3.5 text-xs text-emerald-200 flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                      <div>
+                        <strong className="text-white block">Request Received!</strong>
+                        Our academic counselor will share the brochure &amp; call you shortly.
+                      </div>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleQuickSubmit} className="space-y-2.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                          <label htmlFor="quick-course" className="sr-only">
+                            Select Course
+                          </label>
+                          <select
+                            id="quick-course"
+                            value={quickCourse}
+                            onChange={(e) => setQuickCourse(e.target.value as CourseId)}
+                            className="w-full rounded-lg bg-slate-800/90 border border-slate-700 text-white text-xs font-medium px-3 py-2.5 focus:outline-none focus:border-amber-400"
+                          >
+                            <option value="digital-marketing">Digital Marketing</option>
+                            <option value="ai-tools">AI Tools &amp; Automation</option>
+                            <option value="graphic-designing">Graphic Designing</option>
+                            <option value="video-editing">Video Editing</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label htmlFor="quick-phone" className="sr-only">
+                            Phone Number
+                          </label>
+                          <input
+                            id="quick-phone"
+                            type="tel"
+                            required
+                            placeholder="+91 Phone Number"
+                            value={quickPhone}
+                            onChange={(e) => setQuickPhone(e.target.value)}
+                            className="w-full rounded-lg bg-slate-800/90 border border-slate-700 text-white placeholder:text-slate-400 text-xs px-3 py-2.5 focus:outline-none focus:border-amber-400"
+                          />
+                        </div>
+                      </div>
+                      <button
+                        type="submit"
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] hover:bg-amber-400 text-[#0B1221] font-bold text-xs sm:text-sm py-2.5 px-4 rounded-lg transition-colors cursor-pointer"
+                      >
+                        Send Brochure on WhatsApp &amp; Email
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </form>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Digital Scholar-style Dark Authority Stats Ticker */}
+      <section className="bg-[#0B1221] border-y border-slate-800 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+            {TRUST_STATS.map((stat) => (
+              <div key={stat.label} className="px-2">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                  {stat.value}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Digital Scholar-style Hiring Partners & Media Marquee */}
+      <section className="bg-slate-50 border-b border-slate-200/80 py-8 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+            Where Our Learners &amp; Alumni Build Careers
+          </p>
+          <div className="flex items-center flex-wrap gap-3 text-xs text-slate-500">
+            <span className="font-semibold text-slate-700">In the Press:</span>
+            {MEDIA_MENTIONS.map((press) => (
+              <span
+                key={press}
+                className="font-display font-bold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md"
+              >
+                {press}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative w-full overflow-hidden">
+          <div className="animate-marquee flex items-center gap-4">
+            {[...HIRING_PARTNERS, ...HIRING_PARTNERS].map((brand, idx) => (
+              <div
+                key={`${brand}-${idx}`}
+                className="px-6 py-3 bg-white border border-slate-200/90 rounded-xl shadow-xs font-display font-extrabold text-slate-700 tracking-tight text-sm whitespace-nowrap hover:border-amber-400 hover:text-[#0B1221] transition-colors"
+              >
+                {brand}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
