@@ -7,7 +7,6 @@ import {
   Calendar,
   MapPin,
   ShieldCheck,
-  Sparkles,
   Download,
 } from 'lucide-react';
 import {
@@ -17,6 +16,7 @@ import {
   CourseId,
 } from '../data/instituteData';
 import { ModalType } from './Navbar';
+import { HandDrawnUnderline, PartnerWordmark } from './BrandMarks';
 
 interface HeroSectionProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -37,13 +37,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
   return (
     <div id="top">
       {/* Digital Scholar-style High-Conversion Split Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF4] via-white to-white pt-10 pb-14 lg:pt-14 lg:pb-20">
-        {/* Subtle decorative warm glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-amber-300/15 blur-3xl"
-        />
-
+      <section className="relative overflow-hidden bg-[#FFFDF6] pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-amber-100/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content Column */}
@@ -61,14 +55,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                 </span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-[#0B1221] leading-[1.12] tracking-tight">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-[#0B1221] leading-[1.14] tracking-tight">
                 India&apos;s Agency-Style Institute for{' '}
-                <span className="relative inline-block">
+                <span className="relative inline-block pb-1">
                   <span className="relative z-10">Digital Marketing</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-1 left-0 w-full h-3 bg-[#FACC15]/60 -z-0 rounded-sm"
-                  />
+                  <HandDrawnUnderline />
                 </span>
                 , AI Tools, Design &amp; Video.
               </h1>
@@ -162,8 +153,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                   {/* Bottom Photo Caption Badge */}
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-white">
                     <div>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                        <Sparkles className="w-3 h-3" />
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-400">
                         Agency-Pod Model
                       </span>
                       <p className="text-xs sm:text-sm font-semibold text-white">
@@ -278,14 +268,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
         </div>
 
         <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee flex items-center gap-4">
+          <div className="animate-marquee flex items-center gap-3.5">
             {[...HIRING_PARTNERS, ...HIRING_PARTNERS].map((brand, idx) => (
-              <div
-                key={`${brand}-${idx}`}
-                className="px-6 py-3 bg-white border border-slate-200/90 rounded-xl shadow-xs font-display font-extrabold text-slate-700 tracking-tight text-sm whitespace-nowrap hover:border-amber-400 hover:text-[#0B1221] transition-colors"
-              >
-                {brand}
-              </div>
+              <PartnerWordmark key={`${brand}-${idx}`} name={brand} />
             ))}
           </div>
         </div>

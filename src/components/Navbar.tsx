@@ -8,7 +8,6 @@ import {
   Cpu,
   Palette,
   Film,
-  Sparkles,
   BookOpen,
   Briefcase,
   PlayCircle,
@@ -17,6 +16,7 @@ import {
   User,
 } from 'lucide-react';
 import { COURSES, CourseId } from '../data/instituteData';
+import { YellowLearningLogoMark } from './BrandMarks';
 
 export type ModalType = 'apply' | 'brochure' | 'demo' | 'hire' | 'login' | null;
 
@@ -78,8 +78,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="bg-[#0B1221] text-white border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
             <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 mx-auto sm:mx-0">
-              <span className="inline-flex items-center gap-1 bg-amber-400 text-slate-950 font-bold text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full">
-                <Sparkles className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-bold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-slate-950" />
                 Admissions Open
               </span>
               <span className="text-slate-200 font-medium">
@@ -122,21 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href="#top"
             className="flex items-center gap-2.5 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-lg"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FACC15] via-[#F5B800] to-[#D97706] flex items-center justify-center shadow-sm group-hover:scale-[1.03] transition-transform">
-              <svg
-                viewBox="0 0 36 36"
-                className="w-6 h-6 text-[#0B1221]"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M7 9L14.5 19.5V27H19.5V19.5L27 9H21.8L17 15.8L12.2 9H7Z"
-                  fill="currentColor"
-                />
-                <rect x="22" y="23" width="7" height="4" rx="1.5" fill="currentColor" />
-              </svg>
-            </div>
+            <YellowLearningLogoMark className="w-10 h-10 group-hover:scale-[1.03] transition-transform" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-extrabold text-lg sm:text-[19px] tracking-tight text-[#0B1221]">
                 Yellow<span className="text-amber-500">Learning</span>

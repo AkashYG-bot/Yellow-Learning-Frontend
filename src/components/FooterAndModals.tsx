@@ -9,12 +9,12 @@ import {
   PlayCircle,
   X,
   MessageCircle,
-  Sparkles,
   Lock,
   Building2,
 } from 'lucide-react';
 import { COURSES, CourseId } from '../data/instituteData';
 import { ModalType } from './Navbar';
+import { YellowLearningLogoMark } from './BrandMarks';
 
 interface FooterAndModalsProps {
   activeModal: ModalType;
@@ -66,8 +66,8 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-[#0B1221] text-white p-8 sm:p-12 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 Ready to Build Proof of Work?
               </span>
               <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
@@ -107,9 +107,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FACC15] to-[#D97706] text-[#0B1221] font-display font-extrabold text-sm flex items-center justify-center">
-                  YL
-                </div>
+                <YellowLearningLogoMark className="w-9 h-9" />
                 <div>
                   <div className="font-display font-extrabold text-lg text-white leading-none">
                     Yellow<span className="text-amber-400">Learning</span>

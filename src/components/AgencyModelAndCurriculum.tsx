@@ -5,7 +5,6 @@ import {
   Download,
   Award,
   Layers,
-  Sparkles,
   ArrowRight,
   Calendar,
   Users,
@@ -19,6 +18,7 @@ import {
   CourseId,
 } from '../data/instituteData';
 import { ModalType } from './Navbar';
+import { ToolBrandBadge, YellowLearningLogoMark } from './BrandMarks';
 
 interface AgencyModelAndCurriculumProps {
   selectedCourseId: CourseId;
@@ -48,17 +48,12 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
     <>
       {/* 1. Digital Scholar Signature Dark Section: Agency-Styled Practical Training */}
       <section className="py-16 lg:py-24 bg-[#0B1221] text-white relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-20 w-[440px] h-[440px] rounded-full bg-amber-400/10 blur-3xl"
-        />
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Image + Overlay Stats */}
             <div className="lg:col-span-5 space-y-5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1 rounded-full">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 The Yellow Learning Difference
               </span>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-white">
@@ -329,16 +324,9 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
             {activeToolCategory.tools.map((tool) => (
               <div
                 key={tool.name}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-amber-400 hover:shadow-md p-4 transition-all flex items-center gap-3"
+                className="rounded-xl border border-slate-200 bg-white hover:border-amber-400 hover:shadow-md p-3.5 transition-all flex items-center gap-3"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#0B1221] text-[#FACC15] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
-                  {tool.name
-                    .split(' ')
-                    .slice(0, 2)
-                    .map((w) => w[0])
-                    .join('')
-                    .toUpperCase()}
-                </div>
+                <ToolBrandBadge name={tool.name} />
                 <div className="min-w-0">
                   <div className="font-display font-bold text-sm text-slate-900 truncate">
                     {tool.name}
@@ -395,9 +383,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                 <div className="rounded-xl bg-gradient-to-br from-[#FFFDF4] via-white to-amber-50/70 border-2 border-amber-400/70 p-6 sm:p-8 text-[#0B1221]">
                   <div className="flex items-center justify-between border-b border-amber-200 pb-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-lg bg-[#0B1221] text-[#FACC15] font-display font-extrabold text-sm flex items-center justify-center">
-                        YL
-                      </div>
+                      <YellowLearningLogoMark className="w-9 h-9" />
                       <div>
                         <div className="font-display font-extrabold text-sm">YELLOW LEARNING</div>
                         <div className="text-[10px] font-semibold uppercase tracking-widest text-amber-700">

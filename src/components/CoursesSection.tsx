@@ -9,7 +9,6 @@ import {
   Cpu,
   Palette,
   Film,
-  Sparkles,
   Wrench,
   FolderKanban,
 } from 'lucide-react';
@@ -44,8 +43,8 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl mx-auto text-center">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" />
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
             Specialized Career Tracks
           </span>
           <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221] tracking-tight">

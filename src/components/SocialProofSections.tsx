@@ -11,7 +11,6 @@ import {
   ChevronDown,
   Quote,
   Award,
-  Sparkles,
 } from 'lucide-react';
 import {
   MENTORS,
@@ -93,7 +92,7 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-full bg-[#0B1221] text-[#FACC15] font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                      <div className="w-11 h-11 rounded-full bg-amber-100 text-amber-900 border border-amber-300/80 font-display font-bold text-sm flex items-center justify-center shrink-0">
                         {story.name
                           .split(' ')
                           .map((n) => n[0])
@@ -161,21 +160,26 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
             {MENTORS.map((mentor) => (
               <div
                 key={mentor.name}
-                className="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 p-6 transition-all flex flex-col justify-between"
+                className="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 overflow-hidden transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div
-                    className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${mentor.accent} text-white font-display font-extrabold text-xl flex items-center justify-center shadow-lg border border-white/15 mb-4`}
-                  >
-                    {mentor.initials}
+                  <div className="aspect-square w-full overflow-hidden bg-slate-800">
+                    <img
+                      src={mentor.photo}
+                      alt={`${mentor.name} — ${mentor.role} at Yellow Learning`}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white">{mentor.name}</h3>
-                  <div className="text-xs font-bold text-amber-400 mt-0.5">{mentor.role}</div>
-                  <div className="text-xs text-slate-400 mt-1.5 font-medium">
-                    {mentor.experience}
+                  <div className="p-5 pb-3">
+                    <h3 className="font-display font-bold text-lg text-white">{mentor.name}</h3>
+                    <div className="text-xs font-bold text-amber-400 mt-0.5">{mentor.role}</div>
+                    <div className="text-xs text-slate-400 mt-1.5 font-medium">
+                      {mentor.experience}
+                    </div>
                   </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-slate-800 text-xs text-slate-300 leading-relaxed">
+                <div className="px-5 pb-5 pt-3 border-t border-slate-800 text-xs text-slate-300 leading-relaxed">
                   <strong className="text-white block mb-1">Core Focus:</strong>
                   {mentor.specialty}
                 </div>
@@ -189,8 +193,8 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
       <section className="py-16 lg:py-24 bg-[#FFFDF7] border-b border-amber-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-3.5 py-1 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
               Flexible Learning Formats
             </span>
             <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221]">
