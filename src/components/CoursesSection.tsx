@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { COURSES, CourseId } from '../data/instituteData';
 import { ModalType } from './Navbar';
+import { CourseVectorArt } from './VectorIllustrations';
+import { Reveal } from './MotionPrimitives';
 
 interface CoursesSectionProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -93,20 +95,20 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
               : 'grid-cols-1 lg:grid-cols-2'
           }`}
         >
-          {filteredCourses.map((course) => (
+          {filteredCourses.map((course, idx) => (
+            <Reveal key={course.id} delayMs={idx * 85} className="h-full">
             <article
-              key={course.id}
-              className={`rounded-2xl border transition-all duration-200 flex flex-col justify-between overflow-hidden ${
+              className={`h-full rounded-2xl border transition-all duration-300 ease-out hover:-translate-y-1 flex flex-col justify-between overflow-hidden ${
                 course.isFlagship
                   ? 'border-amber-400 bg-gradient-to-b from-[#FFFDF4] to-white shadow-lg shadow-amber-500/10 ring-1 ring-amber-300/60'
-                  : 'border-slate-200 bg-white hover:border-amber-300 hover:shadow-lg'
+                  : 'border-slate-200 bg-white hover:border-amber-300 hover:shadow-xl hover:shadow-slate-900/5'
               }`}
             >
               <div>
-                {/* Card Header */}
+                {/* Card Header with Bespoke Editorial Vector Illustration */}
                 <div className="p-6 sm:p-7 pb-5 border-b border-slate-100">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <div className="sm:col-span-7 flex items-start gap-3">
                       <div
                         className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
                           course.isFlagship
@@ -126,10 +128,13 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         >
                           {course.badge}
                         </span>
-                        <h3 className="font-display font-extrabold text-xl text-[#0B1221] mt-1">
+                        <h3 className="font-display font-extrabold text-xl text-[#0B1221] mt-1 leading-snug">
                           {course.title}
                         </h3>
                       </div>
+                    </div>
+                    <div className="sm:col-span-5 h-[106px] w-full">
+                      <CourseVectorArt courseId={course.id} />
                     </div>
                   </div>
 
@@ -241,6 +246,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                 </div>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

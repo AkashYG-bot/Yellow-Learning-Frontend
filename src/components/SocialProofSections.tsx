@@ -20,6 +20,12 @@ import {
   CourseId,
 } from '../data/instituteData';
 import { ModalType } from './Navbar';
+import {
+  CareerJourneyVector,
+  GuidanceVector,
+  SectionWave,
+} from './VectorIllustrations';
+import { AnimatedStat, Reveal } from './MotionPrimitives';
 
 interface SocialProofSectionsProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -60,34 +66,61 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
             </button>
           </div>
 
-          {/* 4 Bold Placement KPI Cards */}
+          {/* 4 Bold Placement KPI Cards with Smooth Animated Counters */}
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { stat: '94%', label: 'Placement & Career Support Rate' },
-              { stat: '400+', label: 'Active Hiring Partners Pan-India' },
-              { stat: '₹4.8 LPA', label: 'Average Fresher Starting CTC' },
-              { stat: '₹11.2 LPA', label: 'Highest Alumni Package' },
-            ].map((kpi) => (
-              <div
-                key={kpi.label}
-                className="rounded-2xl bg-[#FFFDF4] border border-amber-200/90 p-5 text-center"
-              >
+            <Reveal delayMs={0}>
+              <div className="rounded-2xl bg-[#FFFDF4] border border-amber-200/90 p-5 text-center hover:shadow-md transition-shadow">
                 <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B1221]">
-                  {kpi.stat}
+                  <AnimatedStat target={94} suffix="%" />
                 </div>
                 <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
-                  {kpi.label}
+                  Placement &amp; Career Support Rate
                 </div>
               </div>
-            ))}
+            </Reveal>
+            <Reveal delayMs={70}>
+              <div className="rounded-2xl bg-[#FFFDF4] border border-amber-200/90 p-5 text-center hover:shadow-md transition-shadow">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B1221]">
+                  <AnimatedStat target={400} suffix="+" />
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                  Active Hiring Partners Pan-India
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delayMs={140}>
+              <div className="rounded-2xl bg-[#FFFDF4] border border-amber-200/90 p-5 text-center hover:shadow-md transition-shadow">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B1221]">
+                  <AnimatedStat target={4.8} decimals={1} prefix="₹" suffix=" LPA" />
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                  Average Fresher Starting CTC
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delayMs={210}>
+              <div className="rounded-2xl bg-[#FFFDF4] border border-amber-200/90 p-5 text-center hover:shadow-md transition-shadow">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#0B1221]">
+                  <AnimatedStat target={11.2} decimals={1} prefix="₹" suffix=" LPA" />
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                  Highest Alumni Package
+                </div>
+              </div>
+            </Reveal>
           </div>
 
+          {/* Calm Career Progression Vector Illustration */}
+          <Reveal delayMs={120} className="mt-9">
+            <CareerJourneyVector />
+          </Reveal>
+
           {/* Student Before -> After Transition Cards */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {PLACEMENT_STORIES.map((story) => (
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {PLACEMENT_STORIES.map((story, idx) => (
+              <Reveal key={story.name} delayMs={idx * 80} className="h-full">
               <div
-                key={story.name}
-                className="rounded-2xl border border-slate-200 bg-white hover:border-amber-400 hover:shadow-lg transition-all p-6 flex flex-col justify-between"
+                className="h-full rounded-2xl border border-slate-200 bg-white hover:border-amber-400 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
@@ -134,13 +167,16 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
                   <span className="font-semibold text-slate-600">Verified Alumni Outcome</span>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
+      <SectionWave fromBg="#FFFFFF" toBg="#0B1221" />
+
       {/* 2. Meet Your Industry Mentors (Digital Scholar Leadership Grid) */}
-      <section id="mentors" className="py-16 lg:py-24 bg-[#0B1221] text-white">
+      <section id="mentors" className="py-14 lg:py-22 bg-[#0B1221] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1 rounded-full">
@@ -157,10 +193,10 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
           </div>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {MENTORS.map((mentor) => (
+            {MENTORS.map((mentor, idx) => (
+              <Reveal key={mentor.name} delayMs={idx * 85} className="h-full">
               <div
-                key={mentor.name}
-                className="rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 overflow-hidden transition-all flex flex-col justify-between"
+                className="h-full rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 hover:-translate-y-1 overflow-hidden transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-square w-full overflow-hidden bg-slate-800">
@@ -184,13 +220,16 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
                   {mentor.specialty}
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
+      <SectionWave fromBg="#0B1221" toBg="#FFFDF7" />
+
       {/* 3. Learning Modes (Offline vs. Live Online) + Upcoming Batches */}
-      <section className="py-16 lg:py-24 bg-[#FFFDF7] border-b border-amber-100">
+      <section className="py-14 lg:py-22 bg-[#FFFDF7] border-b border-amber-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-100/80 px-3.5 py-1 rounded-full">
@@ -302,17 +341,18 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
         </div>
       </section>
 
-      {/* 4. Digital Scholar-style FAQ Accordion */}
+      {/* 4. Digital Scholar-style FAQ Accordion with Editorial Vector & Smooth Transition */}
       <section id="faq" className="py-16 lg:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
+          <Reveal className="text-center mb-10">
+            <GuidanceVector />
             <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
               Got Questions?
             </span>
             <h2 className="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221]">
               Frequently Asked Questions
             </h2>
-          </div>
+          </Reveal>
 
           <div className="space-y-3">
             {FAQS.map((item, index) => {
@@ -320,7 +360,7 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
               return (
                 <div
                   key={item.q}
-                  className={`rounded-2xl border transition-all ${
+                  className={`rounded-2xl border transition-all duration-300 ${
                     isOpen
                       ? 'border-amber-400 bg-amber-50/30 shadow-xs'
                       : 'border-slate-200 bg-white hover:border-slate-300'
@@ -336,16 +376,18 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${
                         isOpen ? 'rotate-180 text-amber-600' : ''
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
-                      {item.a}
+                  <div className="accordion-panel" data-open={isOpen ? 'true' : 'false'}>
+                    <div className="accordion-inner">
+                      <div className="px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                        {item.a}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

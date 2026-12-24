@@ -29,6 +29,8 @@
   }
 }
 
+/* ==================== SOOTHING KEYFRAME ANIMATIONS ==================== */
+
 @keyframes marquee {
   0% {
     transform: translateX(0);
@@ -38,20 +40,168 @@
   }
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.2deg);
+  }
+}
+
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes playheadGlide {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(52px);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 8s ease-in-out infinite;
+}
+
+.animate-draw-underline {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: drawStroke 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-playhead {
+  animation: playheadGlide 5.5s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 5 7;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth accordion expand/collapse using CSS grid */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  opacity: 0;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Soft scroll reveal transitions */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-base[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-draw-underline,
+  .animate-soft-pulse,
+  .animate-playhead,
+  .animate-dash-flow,
+  .animate-modal-in {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .accordion-panel {
+    transition: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }

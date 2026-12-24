@@ -19,6 +19,8 @@ import {
 } from '../data/instituteData';
 import { ModalType } from './Navbar';
 import { ToolBrandBadge, YellowLearningLogoMark } from './BrandMarks';
+import { SectionWave } from './VectorIllustrations';
+import { Reveal } from './MotionPrimitives';
 
 interface AgencyModelAndCurriculumProps {
   selectedCourseId: CourseId;
@@ -46,8 +48,10 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
 
   return (
     <>
+      <SectionWave fromBg="#FFFFFF" toBg="#0B1221" />
+
       {/* 1. Digital Scholar Signature Dark Section: Agency-Styled Practical Training */}
-      <section className="py-16 lg:py-24 bg-[#0B1221] text-white relative overflow-hidden">
+      <section className="py-14 lg:py-22 bg-[#0B1221] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Image + Overlay Stats */}
@@ -86,26 +90,27 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
 
             {/* Right 4 Numbered Agency Pillars */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {AGENCY_PILLARS.map((pillar) => (
-                <div
-                  key={pillar.step}
-                  className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/50 p-6 transition-colors"
-                >
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 font-display font-extrabold text-sm text-amber-400 mb-4">
-                    {pillar.step}
+              {AGENCY_PILLARS.map((pillar, idx) => (
+                <Reveal key={pillar.step} delayMs={idx * 80}>
+                  <div className="h-full rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/50 hover:-translate-y-1 p-6 transition-all duration-300">
+                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 font-display font-extrabold text-sm text-amber-400 mb-4">
+                      {pillar.step}
+                    </div>
+                    <h3 className="font-display font-bold text-lg text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                      {pillar.description}
+                    </p>
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </div>
       </section>
+
+      <SectionWave fromBg="#0B1221" toBg="#FFFDF7" />
 
       {/* 2. Interactive Multi-Course Curriculum & Syllabus Explorer */}
       <section id="curriculum" className="py-16 lg:py-24 bg-[#FFFDF7] border-b border-amber-100">
@@ -193,28 +198,30 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                       />
                     </button>
 
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 pt-1 border-t border-slate-100">
-                        <ul className="space-y-2 mt-3">
-                          {mod.topics.map((topic) => (
-                            <li
-                              key={topic}
-                              className="flex items-start gap-2.5 text-sm text-slate-700"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                              <span>{topic}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="mt-4 rounded-xl bg-amber-50/90 border border-amber-200/80 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm">
-                          <Briefcase className="w-4 h-4 text-amber-700 shrink-0" />
-                          <span>
-                            <strong className="text-amber-950">Hands-On Deliverable:</strong>{' '}
-                            <span className="text-slate-800">{mod.deliverable}</span>
-                          </span>
+                    <div className="accordion-panel" data-open={isOpen ? 'true' : 'false'}>
+                      <div className="accordion-inner">
+                        <div className="px-5 sm:px-6 pb-5 pt-1 border-t border-slate-100">
+                          <ul className="space-y-2 mt-3">
+                            {mod.topics.map((topic) => (
+                              <li
+                                key={topic}
+                                className="flex items-start gap-2.5 text-sm text-slate-700"
+                              >
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{topic}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="mt-4 rounded-xl bg-amber-50/90 border border-amber-200/80 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm">
+                            <Briefcase className="w-4 h-4 text-amber-700 shrink-0" />
+                            <span>
+                              <strong className="text-amber-950">Hands-On Deliverable:</strong>{' '}
+                              <span className="text-slate-800">{mod.deliverable}</span>
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
@@ -320,22 +327,24 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
-            {activeToolCategory.tools.map((tool) => (
-              <div
-                key={tool.name}
-                className="rounded-xl border border-slate-200 bg-white hover:border-amber-400 hover:shadow-md p-3.5 transition-all flex items-center gap-3"
-              >
-                <ToolBrandBadge name={tool.name} />
-                <div className="min-w-0">
-                  <div className="font-display font-bold text-sm text-slate-900 truncate">
-                    {tool.name}
+          <Reveal>
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              {activeToolCategory.tools.map((tool) => (
+                <div
+                  key={tool.name}
+                  className="rounded-xl border border-slate-200 bg-white hover:border-amber-400 hover:-translate-y-0.5 hover:shadow-md p-3.5 transition-all duration-300 flex items-center gap-3"
+                >
+                  <ToolBrandBadge name={tool.name} />
+                  <div className="min-w-0">
+                    <div className="font-display font-bold text-sm text-slate-900 truncate">
+                      {tool.name}
+                    </div>
+                    <div className="text-xs text-slate-500 truncate">{tool.role}</div>
                   </div>
-                  <div className="text-xs text-slate-500 truncate">{tool.role}</div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 

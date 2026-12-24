@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { COURSES, CourseId } from '../data/instituteData';
 import { YellowLearningLogoMark } from './BrandMarks';
+import { ScrollProgressBar } from './MotionPrimitives';
 
 export type ModalType = 'apply' | 'brochure' | 'demo' | 'hire' | 'login' | null;
 
@@ -165,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Kraftshala-style Multi-Column Mega Menu */}
               {programsOpen && (
-                <div className="absolute left-0 top-full pt-2 w-[720px] z-50">
+                <div className="absolute left-0 top-full pt-2 w-[720px] z-50 animate-modal-in">
                   <div className="bg-white rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden grid grid-cols-12">
                     {/* Left 8 cols: 4 Separate Courses */}
                     <div className="col-span-8 p-5">
@@ -306,7 +307,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {resourcesOpen && (
-                <div className="absolute left-0 top-full pt-2 w-72 z-50">
+                <div className="absolute left-0 top-full pt-2 w-72 z-50 animate-modal-in">
                   <div className="bg-white rounded-xl shadow-xl border border-slate-200 p-2 space-y-1">
                     <button
                       type="button"
@@ -501,6 +502,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
         )}
+        <ScrollProgressBar />
       </nav>
     </header>
   );

@@ -279,7 +279,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
             if (e.target === e.currentTarget) onCloseModal();
           }}
         >
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-modal-in">
             {/* Modal Header */}
             <div className="bg-[#0B1221] text-white px-6 py-4 flex items-center justify-between">
               <div>

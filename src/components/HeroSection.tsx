@@ -17,6 +17,8 @@ import {
 } from '../data/instituteData';
 import { ModalType } from './Navbar';
 import { HandDrawnUnderline, PartnerWordmark } from './BrandMarks';
+import { HeroAmbientVector } from './VectorIllustrations';
+import { AnimatedStat, Reveal } from './MotionPrimitives';
 
 interface HeroSectionProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -38,10 +40,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
     <div id="top">
       {/* Digital Scholar-style High-Conversion Split Hero */}
       <section className="relative overflow-hidden bg-[#FFFDF6] pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-amber-100/70">
+        <HeroAmbientVector />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content Column */}
-            <div className="lg:col-span-7">
+            <Reveal className="lg:col-span-7">
               {/* Digital Scholar-style Rating & Mode Pill */}
               <div className="inline-flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200/90 rounded-full px-3.5 py-1.5 mb-5">
                 <span className="inline-flex items-center gap-1 text-amber-600 font-bold text-xs">
@@ -126,10 +129,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                   0% No-Cost EMI Available
                 </span>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Visual Showcase + Inline Callback Card */}
-            <div className="lg:col-span-5">
+            <Reveal delayMs={140} className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-[#0B1221]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <img
@@ -225,7 +228,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                   )}
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -234,16 +237,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
       <section className="bg-[#0B1221] border-y border-slate-800 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
-            {TRUST_STATS.map((stat) => (
-              <div key={stat.label} className="px-2">
-                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
-                  {stat.value}
-                </div>
-                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-                  {stat.label}
-                </div>
+            <div className="px-2">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                <AnimatedStat target={25000} suffix="+" />
               </div>
-            ))}
+              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                {TRUST_STATS[0].label}
+              </div>
+            </div>
+            <div className="px-2">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                <AnimatedStat target={4.8} decimals={1} suffix=" / 5" />
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                {TRUST_STATS[1].label}
+              </div>
+            </div>
+            <div className="px-2">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                <AnimatedStat target={400} suffix="+" />
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                {TRUST_STATS[2].label}
+              </div>
+            </div>
+            <div className="px-2">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                {TRUST_STATS[3].value}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                {TRUST_STATS[3].label}
+              </div>
+            </div>
+            <div className="px-2 col-span-2 md:col-span-1">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                <AnimatedStat target={100} suffix="%" />
+              </div>
+              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                {TRUST_STATS[4].label}
+              </div>
+            </div>
           </div>
         </div>
       </section>

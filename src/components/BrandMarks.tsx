@@ -36,9 +36,11 @@ export const HandDrawnUnderline: React.FC = () => (
   >
     <path
       d="M3 10.5C68 3.2 195 2.5 277 9.2"
+      pathLength={100}
       stroke="#F5B800"
       strokeWidth="5.5"
       strokeLinecap="round"
+      className="animate-draw-underline"
     />
   </svg>
 );
