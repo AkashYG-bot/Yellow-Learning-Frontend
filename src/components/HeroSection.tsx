@@ -19,6 +19,7 @@ import { ModalType } from './Navbar';
 import { HandDrawnUnderline, PartnerWordmark } from './BrandMarks';
 import { HeroAmbientVector } from './VectorIllustrations';
 import { AnimatedStat, Reveal } from './MotionPrimitives';
+import { OrigamiBird } from './OrigamiBird';
 
 interface HeroSectionProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -45,17 +46,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content Column */}
             <Reveal className="lg:col-span-7">
-              {/* Digital Scholar-style Rating & Mode Pill */}
-              <div className="inline-flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200/90 rounded-full px-3.5 py-1.5 mb-5">
-                <span className="inline-flex items-center gap-1 text-amber-600 font-bold text-xs">
-                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                  4.8 / 5 Google Rating
-                </span>
-                <span className="text-slate-300">|</span>
-                <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-amber-600" />
-                  Pan-India Live Online &amp; Offline Campuses
-                </span>
+              {/* Digital Scholar-style Rating Pill + Interactive Flying Origami Bird Perch */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div className="inline-flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200/90 rounded-full px-3.5 py-1.5">
+                  <span className="inline-flex items-center gap-1 text-amber-600 font-bold text-xs">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                    4.8 / 5 Google Rating
+                  </span>
+                  <span className="text-slate-300">|</span>
+                  <span className="text-xs font-semibold text-slate-700 inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-amber-600" />
+                    Pan-India Live Online &amp; Offline Campuses
+                  </span>
+                </div>
+
+                {/* Golden Origami Bird flies in & rests here; hover/click to interact */}
+                <OrigamiBird onTipClick={() => onOpenModal('demo', 'digital-marketing')} />
               </div>
 
               <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-[#0B1221] leading-[1.14] tracking-tight">

@@ -30,17 +30,15 @@ export const HandDrawnUnderline: React.FC = () => (
     viewBox="0 0 280 14"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="absolute -bottom-1.5 left-0 w-full h-3 pointer-events-none"
+    className="absolute -bottom-1.5 left-0 w-full h-3 pointer-events-none animate-draw-underline"
     preserveAspectRatio="none"
     aria-hidden="true"
   >
     <path
       d="M3 10.5C68 3.2 195 2.5 277 9.2"
-      pathLength={100}
       stroke="#F5B800"
       strokeWidth="5.5"
       strokeLinecap="round"
-      className="animate-draw-underline"
     />
   </svg>
 );

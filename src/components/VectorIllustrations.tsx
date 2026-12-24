@@ -258,65 +258,91 @@ export const CourseVectorArt: React.FC<{ courseId: CourseId }> = ({ courseId }) 
 
 /**
  * Calm editorial Career Journey Illustration (Skill Lab -> Portfolio -> Offer)
+ * Responsive HTML cards + animated SVG connectors so text never clips on any OS/font.
  */
 export const CareerJourneyVector: React.FC = () => (
-  <svg
-    viewBox="0 0 640 96"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-full max-w-2xl mx-auto h-auto"
-    aria-hidden="true"
-  >
-    {/* Connecting calm dotted path */}
-    <path
-      d="M95 48H275M365 48H545"
-      stroke="#F5B800"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      className="animate-dash-flow"
-    />
+  <div className="w-full max-w-4xl mx-auto">
+    <div className="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 md:gap-0">
+      {/* Step 01 */}
+      <div className="flex-1 rounded-2xl bg-[#FFFBEB] border border-amber-200/90 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs hover:-translate-y-0.5 transition-transform duration-300">
+        <span className="w-10 h-10 rounded-full bg-[#0B1221] text-[#FACC15] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+          01
+        </span>
+        <div className="min-w-0">
+          <div className="font-display font-extrabold text-sm text-[#0B1221] leading-snug">
+            Live Agency Lab
+          </div>
+          <div className="text-xs text-slate-600 mt-0.5">Real tools &amp; client briefs</div>
+        </div>
+      </div>
 
-    {/* Node 1: Live Agency Lab */}
-    <rect x="12" y="16" width="150" height="64" rx="14" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="1.5" />
-    <circle cx="42" cy="48" r="14" fill="#0B1221" />
-    <text x="36.5" y="52.5" fill="#FACC15" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-      01
-    </text>
-    <text x="64" y="44" fill="#0B1221" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-      Live Agency Lab
-    </text>
-    <text x="64" y="59" fill="#64748B" fontSize="9.5" fontFamily="sans-serif">
-      Real tools &amp; briefs
-    </text>
+      {/* Animated Connector 1 -> 2 */}
+      <div className="hidden md:flex items-center justify-center w-14 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 56 16" fill="none" className="w-full h-4">
+          <path
+            d="M2 8H50"
+            stroke="#F5B800"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M46 4L52 8L46 12"
+            stroke="#F5B800"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
 
-    {/* Node 2: Proof of Work */}
-    <g className="animate-float-slow">
-      <rect x="242" y="14" width="156" height="68" rx="14" fill="#0B1221" />
-      <circle cx="272" cy="48" r="14" fill="#F5B800" />
-      <text x="266.5" y="52.5" fill="#0B1221" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-        02
-      </text>
-      <text x="294" y="44" fill="#FFFFFF" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-        Proof of Work
-      </text>
-      <text x="294" y="59" fill="#CBD5E1" fontSize="9.5" fontFamily="sans-serif">
-        Portfolio &amp; live ROI
-      </text>
-    </g>
+      {/* Step 02 */}
+      <div className="flex-1 rounded-2xl bg-[#0B1221] text-white border border-slate-800 px-4 py-4 flex items-center gap-3.5 shadow-md animate-float-slow">
+        <span className="w-10 h-10 rounded-full bg-[#F5B800] text-[#0B1221] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+          02
+        </span>
+        <div className="min-w-0">
+          <div className="font-display font-extrabold text-sm text-white leading-snug">
+            Proof of Work
+          </div>
+          <div className="text-xs text-slate-300 mt-0.5">Portfolio &amp; live ROI</div>
+        </div>
+      </div>
 
-    {/* Node 3: Hiring & Retainers */}
-    <rect x="476" y="16" width="152" height="64" rx="14" fill="#ECFDF5" stroke="#A7F3D0" strokeWidth="1.5" />
-    <circle cx="506" cy="48" r="14" fill="#059669" />
-    <text x="500.5" y="52.5" fill="#FFFFFF" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-      03
-    </text>
-    <text x="528" y="44" fill="#064E3B" fontSize="11" fontWeight="800" fontFamily="sans-serif">
-      Agency / Brand Role
-    </text>
-    <text x="528" y="59" fill="#047857" fontSize="9.5" fontFamily="sans-serif">
-      400+ hiring partners
-    </text>
-  </svg>
+      {/* Animated Connector 2 -> 3 */}
+      <div className="hidden md:flex items-center justify-center w-14 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 56 16" fill="none" className="w-full h-4">
+          <path
+            d="M2 8H50"
+            stroke="#F5B800"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M46 4L52 8L46 12"
+            stroke="#F5B800"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+
+      {/* Step 03 */}
+      <div className="flex-1 rounded-2xl bg-[#ECFDF5] border border-emerald-200/90 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs hover:-translate-y-0.5 transition-transform duration-300">
+        <span className="w-10 h-10 rounded-full bg-emerald-600 text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+          03
+        </span>
+        <div className="min-w-0">
+          <div className="font-display font-extrabold text-sm text-emerald-950 leading-snug">
+            Agency / Brand Role
+          </div>
+          <div className="text-xs text-emerald-700 mt-0.5">400+ hiring partners</div>
+        </div>
+      </div>
+    </div>
+  </div>
 );
 
 /**
