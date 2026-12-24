@@ -18,7 +18,7 @@ import {
 import { ModalType } from './Navbar';
 import { HandDrawnUnderline, PartnerWordmark } from './BrandMarks';
 import { HeroAmbientVector } from './VectorIllustrations';
-import { AnimatedStat, Reveal } from './MotionPrimitives';
+import { AnimatedStat } from './MotionPrimitives';
 import { OrigamiBird } from './OrigamiBird';
 
 interface HeroSectionProps {
@@ -45,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content Column */}
-            <Reveal className="lg:col-span-7">
+            <div className="lg:col-span-7">
               {/* Digital Scholar-style Rating Pill + Interactive Flying Origami Bird Perch */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="inline-flex flex-wrap items-center gap-2 bg-amber-50 border border-amber-200/90 rounded-full px-3.5 py-1.5">
@@ -135,10 +135,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                   0% No-Cost EMI Available
                 </span>
               </div>
-            </Reveal>
+            </div>
 
             {/* Right Visual Showcase + Inline Callback Card */}
-            <Reveal delayMs={140} className="lg:col-span-5">
+            <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-[#0B1221]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <img
@@ -234,7 +234,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                   )}
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
