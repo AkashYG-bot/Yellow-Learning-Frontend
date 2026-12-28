@@ -6,6 +6,7 @@ import { AgencyModelAndCurriculum } from './components/AgencyModelAndCurriculum'
 import { SocialProofSections } from './components/SocialProofSections';
 import { FooterAndModals } from './components/FooterAndModals';
 import { CourseId } from './data/instituteData';
+import { InstituteDataProvider } from './context/InstituteDataContext';
 
 export default function App() {
   const [selectedCourseId, setSelectedCourseId] = useState<CourseId>('digital-marketing');
@@ -28,35 +29,37 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 overflow-x-clip">
-      {/* Kraftshala-Inspired Sticky Header + Top Announcement Bar + Mega Menu */}
-      <Navbar
-        onOpenModal={handleOpenModal}
-        onSelectCourseCurriculum={handleSelectCourseCurriculum}
-      />
-
-      {/* Digital Scholar-Inspired Full Institute Body Architecture */}
-      <main className="flex-1">
-        <HeroSection onOpenModal={handleOpenModal} />
-        <CoursesSection
+    <InstituteDataProvider>
+      <div className="min-h-screen flex flex-col bg-white text-black overflow-x-clip">
+        {/* Kraftshala-Inspired Sticky Header + Top Announcement Bar + Mega Menu */}
+        <Navbar
           onOpenModal={handleOpenModal}
-          onExploreSyllabus={handleSelectCourseCurriculum}
+          onSelectCourseCurriculum={handleSelectCourseCurriculum}
         />
-        <AgencyModelAndCurriculum
-          selectedCourseId={selectedCourseId}
-          onSelectCourseId={setSelectedCourseId}
-          onOpenModal={handleOpenModal}
-        />
-        <SocialProofSections onOpenModal={handleOpenModal} />
-      </main>
 
-      <FooterAndModals
-        activeModal={activeModal}
-        preselectedCourse={modalCourse}
-        onOpenModal={handleOpenModal}
-        onCloseModal={() => setActiveModal(null)}
-        onSelectCourseCurriculum={handleSelectCourseCurriculum}
-      />
-    </div>
+        {/* Digital Scholar-Inspired Full Institute Body Architecture */}
+        <main className="flex-1">
+          <HeroSection onOpenModal={handleOpenModal} />
+          <CoursesSection
+            onOpenModal={handleOpenModal}
+            onExploreSyllabus={handleSelectCourseCurriculum}
+          />
+          <AgencyModelAndCurriculum
+            selectedCourseId={selectedCourseId}
+            onSelectCourseId={setSelectedCourseId}
+            onOpenModal={handleOpenModal}
+          />
+          <SocialProofSections onOpenModal={handleOpenModal} />
+        </main>
+
+        <FooterAndModals
+          activeModal={activeModal}
+          preselectedCourse={modalCourse}
+          onOpenModal={handleOpenModal}
+          onCloseModal={() => setActiveModal(null)}
+          onSelectCourseCurriculum={handleSelectCourseCurriculum}
+        />
+      </div>
+    </InstituteDataProvider>
   );
 }

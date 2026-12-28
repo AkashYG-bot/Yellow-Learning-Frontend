@@ -100,13 +100,13 @@ export const CourseVectorArt: React.FC<{ courseId: CourseId }> = ({ courseId }) 
         <circle cx="28" cy="21" r="2.5" fill="#CBD5E1" />
         <circle cx="37" cy="21" r="2.5" fill="#CBD5E1" />
         <rect x="48" y="18" width="84" height="6" rx="3" fill="#FEF3C7" />
-        <rect x="156" y="17" width="46" height="8" rx="4" fill="#0B1221" />
+        <rect x="156" y="17" width="46" height="8" rx="4" fill="#000000" />
 
         {/* Calm rising ROAS bar chart */}
         <rect x="22" y="66" width="16" height="24" rx="4" fill="#FDE68A" />
         <rect x="45" y="54" width="16" height="36" rx="4" fill="#FCD34D" />
         <rect x="68" y="42" width="16" height="48" rx="4" fill="#F5B800" />
-        <rect x="91" y="32" width="16" height="58" rx="4" fill="#0B1221" />
+        <rect x="91" y="32" width="16" height="58" rx="4" fill="#000000" />
 
         {/* Flowing smooth trend line */}
         <path
@@ -121,7 +121,7 @@ export const CourseVectorArt: React.FC<{ courseId: CourseId }> = ({ courseId }) 
         {/* Right mini campaign card */}
         <g className="animate-float-slow">
           <rect x="128" y="38" width="76" height="52" rx="10" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.2" />
-          <rect x="137" y="47" width="34" height="5" rx="2.5" fill="#0B1221" />
+          <rect x="137" y="47" width="34" height="5" rx="2.5" fill="#000000" />
           <rect x="137" y="57" width="52" height="4" rx="2" fill="#CBD5E1" />
           <rect x="137" y="66" width="42" height="4" rx="2" fill="#E2E8F0" />
           <rect x="137" y="75" width="36" height="8" rx="4" fill="#DCFCE7" />
@@ -159,9 +159,9 @@ export const CourseVectorArt: React.FC<{ courseId: CourseId }> = ({ courseId }) 
 
         {/* Central Agent Node */}
         <g className="animate-float-slow">
-          <rect x="88" y="32" width="44" height="48" rx="12" fill="#0B1221" />
+          <rect x="88" y="32" width="44" height="48" rx="12" fill="#000000" />
           <circle cx="110" cy="51" r="9" fill="#F5B800" className="animate-soft-pulse" />
-          <circle cx="110" cy="51" r="4" fill="#0B1221" />
+          <circle cx="110" cy="51" r="4" fill="#000000" />
           <rect x="98" y="66" width="24" height="4" rx="2" fill="#FDE68A" opacity="0.85" />
         </g>
 
@@ -194,17 +194,17 @@ export const CourseVectorArt: React.FC<{ courseId: CourseId }> = ({ courseId }) 
         {/* Artboard Canvas */}
         <rect x="20" y="20" width="108" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
         {/* Bezier curve with control handles */}
-        <path d="M34 74C52 34 86 82 114 36" stroke="#0B1221" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M34 74C52 34 86 82 114 36" stroke="#000000" strokeWidth="2.2" strokeLinecap="round" />
         <line x1="34" y1="74" x2="56" y2="34" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
         <line x1="114" y1="36" x2="88" y2="78" stroke="#94A3B8" strokeWidth="1" strokeDasharray="3 3" />
         <circle cx="56" cy="34" r="3" fill="#F5B800" />
         <circle cx="88" cy="78" r="3" fill="#F5B800" />
-        <rect x="31" y="71" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#0B1221" strokeWidth="1.5" />
-        <rect x="111" y="33" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#0B1221" strokeWidth="1.5" />
+        <rect x="31" y="71" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5" />
+        <rect x="111" y="33" width="6" height="6" rx="1.5" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5" />
 
         {/* Swatch Fan + Typography Card */}
         <g className="animate-float-gentle">
-          <rect x="142" y="22" width="22" height="68" rx="6" fill="#0B1221" />
+          <rect x="142" y="22" width="22" height="68" rx="6" fill="#000000" />
           <rect x="160" y="26" width="22" height="64" rx="6" fill="#F5B800" />
           <rect x="178" y="30" width="22" height="60" rx="6" fill="#FDE68A" stroke="#F59E0B" strokeWidth="1" />
           <text x="147" y="42" fill="#FACC15" fontSize="11" fontWeight="800" fontFamily="sans-serif">
@@ -224,12 +224,12 @@ export const CourseVectorArt: React.FC<{ courseId: CourseId }> = ({ courseId }) 
       className="w-full h-full"
       aria-hidden="true"
     >
-      <rect x="4" y="8" width="212" height="96" rx="14" fill="#0F172A" />
+      <rect x="4" y="8" width="212" height="96" rx="14" fill="#000000" />
 
       {/* Preview Monitor */}
       <rect x="18" y="18" width="96" height="44" rx="7" fill="#1E293B" stroke="#334155" strokeWidth="1.1" />
       <circle cx="66" cy="40" r="11" fill="#F5B800" opacity="0.95" />
-      <path d="M63 35.5L71.5 40L63 44.5V35.5Z" fill="#0B1221" />
+      <path d="M63 35.5L71.5 40L63 44.5V35.5Z" fill="#000000" />
 
       {/* Color Grading Wheels (DaVinci inspired) */}
       <g className="animate-float-slow">
@@ -265,11 +265,11 @@ export const CareerJourneyVector: React.FC = () => (
     <div className="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 md:gap-0">
       {/* Step 01 */}
       <div className="flex-1 rounded-2xl bg-[#FFFBEB] border border-amber-200/90 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs hover:-translate-y-0.5 transition-transform duration-300">
-        <span className="w-10 h-10 rounded-full bg-[#0B1221] text-[#FACC15] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+        <span className="w-10 h-10 rounded-full bg-[#000000] text-[#FACC15] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
           01
         </span>
         <div className="min-w-0">
-          <div className="font-display font-extrabold text-sm text-[#0B1221] leading-snug">
+          <div className="font-display font-extrabold text-sm text-[#000000] leading-snug">
             Live Agency Lab
           </div>
           <div className="text-xs text-slate-600 mt-0.5">Real tools &amp; client briefs</div>
@@ -297,8 +297,8 @@ export const CareerJourneyVector: React.FC = () => (
       </div>
 
       {/* Step 02 */}
-      <div className="flex-1 rounded-2xl bg-[#0B1221] text-white border border-slate-800 px-4 py-4 flex items-center gap-3.5 shadow-md animate-float-slow">
-        <span className="w-10 h-10 rounded-full bg-[#F5B800] text-[#0B1221] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+      <div className="flex-1 rounded-2xl bg-[#000000] text-white border border-neutral-800 px-4 py-4 flex items-center gap-3.5 shadow-md animate-float-slow">
+        <span className="w-10 h-10 rounded-full bg-[#F5B800] text-[#000000] font-display font-extrabold text-xs flex items-center justify-center shrink-0">
           02
         </span>
         <div className="min-w-0">
@@ -353,20 +353,20 @@ export const GuidanceVector: React.FC = () => (
     viewBox="0 0 180 120"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="w-36 h-24 mx-auto mb-3"
+    className="w-28 h-20 mx-auto mb-2"
     aria-hidden="true"
   >
     <circle cx="90" cy="64" r="46" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="1.5" />
     {/* Soft chat bubbles */}
     <g className="animate-float-slow">
-      <rect x="34" y="28" width="74" height="36" rx="12" fill="#0B1221" />
+      <rect x="34" y="28" width="74" height="36" rx="12" fill="#000000" />
       <rect x="46" y="41" width="44" height="4.5" rx="2.25" fill="#FACC15" />
       <rect x="46" y="50" width="30" height="3.5" rx="1.75" fill="#94A3B8" />
     </g>
     <g className="animate-float-gentle">
       <rect x="74" y="56" width="74" height="36" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
       <circle cx="90" cy="74" r="6" fill="#DCFCE7" stroke="#16A34A" strokeWidth="1.5" />
-      <rect x="102" y="69" width="34" height="4" rx="2" fill="#0B1221" />
+      <rect x="102" y="69" width="34" height="4" rx="2" fill="#000000" />
       <rect x="102" y="77" width="24" height="3.5" rx="1.75" fill="#94A3B8" />
     </g>
   </svg>

@@ -15,7 +15,8 @@ import {
   PhoneCall,
   User,
 } from 'lucide-react';
-import { COURSES, CourseId } from '../data/instituteData';
+import { CourseId } from '../data/instituteData';
+import { useInstituteData } from '../context/InstituteDataContext';
 import { YellowLearningLogoMark } from './BrandMarks';
 import { ScrollProgressBar } from './MotionPrimitives';
 
@@ -37,6 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenModal,
   onSelectCourseCurriculum,
 }) => {
+  const { courses: COURSES, announcement } = useInstituteData();
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [programsOpen, setProgramsOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
@@ -75,17 +77,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 w-full">
       {/* Kraftshala-style High-Contrast Top Announcement Strip */}
-      {showAnnouncement && (
-        <div className="bg-[#0B1221] text-white border-b border-white/10">
+      {showAnnouncement && announcement.enabled && (
+        <div className="bg-[#000000] text-white border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
             <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 mx-auto sm:mx-0">
-              <span className="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-bold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-950" />
-                Admissions Open
+              <span className="inline-flex items-center gap-1.5 bg-amber-400 text-black font-bold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                {announcement.badge}
               </span>
               <span className="text-slate-200 font-medium">
-                New Pan-India Online &amp; Classroom Cohorts starting{' '}
-                <strong className="text-white">12 Jan 2027</strong> &mdash; Limited seats per agency pod.
+                {announcement.message}
               </span>
               <button
                 type="button"
@@ -125,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <YellowLearningLogoMark className="w-10 h-10 group-hover:scale-[1.03] transition-transform" />
             <div className="flex flex-col leading-none">
-              <span className="font-display font-extrabold text-lg sm:text-[19px] tracking-tight text-[#0B1221]">
+              <span className="font-display font-extrabold text-lg sm:text-[19px] tracking-tight text-[#000000]">
                 Yellow<span className="text-amber-500">Learning</span>
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 mt-0.5">
@@ -153,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                   programsOpen
                     ? 'bg-amber-50 text-amber-700'
-                    : 'text-slate-700 hover:text-[#0B1221] hover:bg-slate-50'
+                    : 'text-slate-700 hover:text-[#000000] hover:bg-slate-50'
                 }`}
               >
                 Programs
@@ -191,13 +192,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-display font-bold text-sm text-slate-900 group-hover:text-amber-800">
+                                <span className="font-display font-bold text-sm text-black group-hover:text-amber-800">
                                   {course.title}
                                 </span>
                                 <span
                                   className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${
                                     course.isFlagship
-                                      ? 'bg-[#0B1221] text-amber-400'
+                                      ? 'bg-[#000000] text-amber-400'
                                       : 'bg-slate-100 text-slate-600'
                                   }`}
                                 >
@@ -215,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
 
                     {/* Right 4 cols: Kraftshala-style Counseling Highlight Card */}
-                    <div className="col-span-4 bg-[#0B1221] text-white p-5 flex flex-col justify-between">
+                    <div className="col-span-4 bg-[#000000] text-white p-5 flex flex-col justify-between">
                       <div>
                         <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2.5 py-1 rounded-full mb-3">
                           Free Career Guidance
@@ -234,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             setProgramsOpen(false);
                             onOpenModal('apply', 'digital-marketing');
                           }}
-                          className="w-full inline-flex items-center justify-center gap-1.5 bg-[#F5B800] hover:bg-amber-400 text-[#0B1221] font-bold text-xs py-2.5 px-3 rounded-lg transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 bg-[#F5B800] hover:bg-amber-400 text-[#000000] font-bold text-xs py-2.5 px-3 rounded-lg transition-colors cursor-pointer"
                         >
                           <PhoneCall className="w-3.5 h-3.5" />
                           Book Free 1:1 Call
@@ -259,21 +260,21 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <a
               href="#placements"
-              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0B1221] hover:bg-slate-50 transition-colors"
+              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#000000] hover:bg-slate-50 transition-colors"
             >
               Placements
             </a>
 
             <a
               href="#curriculum"
-              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0B1221] hover:bg-slate-50 transition-colors"
+              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#000000] hover:bg-slate-50 transition-colors"
             >
               Curriculum
             </a>
 
             <a
               href="#mentors"
-              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0B1221] hover:bg-slate-50 transition-colors"
+              className="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#000000] hover:bg-slate-50 transition-colors"
             >
               Mentors
             </a>
@@ -295,7 +296,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                   resourcesOpen
                     ? 'bg-amber-50 text-amber-700'
-                    : 'text-slate-700 hover:text-[#0B1221] hover:bg-slate-50'
+                    : 'text-slate-700 hover:text-[#000000] hover:bg-slate-50'
                 }`}
               >
                 Free Resources
@@ -319,7 +320,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <PlayCircle className="w-4 h-4 text-amber-600 shrink-0" />
                       <div>
-                        <div className="text-sm font-semibold text-slate-900">Free Live Masterclass</div>
+                        <div className="text-sm font-semibold text-black">Free Live Masterclass</div>
                         <div className="text-xs text-slate-500">Weekend interactive demo session</div>
                       </div>
                     </button>
@@ -333,7 +334,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <BookOpen className="w-4 h-4 text-amber-600 shrink-0" />
                       <div>
-                        <div className="text-sm font-semibold text-slate-900">2026 Syllabus Brochures</div>
+                        <div className="text-sm font-semibold text-black">2026 Syllabus Brochures</div>
                         <div className="text-xs text-slate-500">Download full module breakdowns</div>
                       </div>
                     </button>
@@ -344,7 +345,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     >
                       <Award className="w-4 h-4 text-amber-600 shrink-0" />
                       <div>
-                        <div className="text-sm font-semibold text-slate-900">Industry Tool Stack</div>
+                        <div className="text-sm font-semibold text-black">Industry Tool Stack</div>
                         <div className="text-xs text-slate-500">50+ tools across all 4 tracks</div>
                       </div>
                     </a>
@@ -356,7 +357,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal('hire')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0B1221] hover:bg-slate-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#000000] hover:bg-slate-50 transition-colors cursor-pointer"
             >
               <Briefcase className="w-3.5 h-3.5 text-amber-600" />
               Hire From Us
@@ -368,7 +369,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal('login')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#0B1221] hover:bg-slate-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-[#000000] hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <User className="w-4 h-4 text-slate-500" />
               Login
@@ -376,7 +377,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal('apply', 'digital-marketing')}
-              className="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#E5A800] text-[#0B1221] font-bold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-[#E5A800] text-[#000000] font-bold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all cursor-pointer"
             >
               Apply Now
               <ArrowRight className="w-4 h-4" />
@@ -388,7 +389,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal('apply', 'digital-marketing')}
-              className="bg-[#F5B800] text-[#0B1221] font-bold text-xs px-3.5 py-2 rounded-full cursor-pointer"
+              className="bg-[#F5B800] text-[#000000] font-bold text-xs px-3.5 py-2 rounded-full cursor-pointer"
             >
               Apply Now
             </button>
@@ -412,7 +413,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => setMobileProgramsOpen((prev) => !prev)}
-                  className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 font-semibold text-sm text-slate-900 cursor-pointer"
+                  className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 font-semibold text-sm text-black cursor-pointer"
                 >
                   <span>Programs (4 Separate Tracks)</span>
                   <ChevronDown
@@ -434,7 +435,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           {courseIconMap[course.id]}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-bold text-slate-900">{course.shortTitle}</div>
+                          <div className="text-sm font-bold text-black">{course.shortTitle}</div>
                           <div className="text-xs text-slate-500">
                             {course.duration} &bull; {course.fee}
                           </div>
@@ -494,7 +495,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileMenuOpen(false);
                     onOpenModal('login');
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 text-white text-sm font-semibold cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer"
                 >
                   Student Portal Login
                 </button>

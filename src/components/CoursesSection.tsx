@@ -12,7 +12,8 @@ import {
   Wrench,
   FolderKanban,
 } from 'lucide-react';
-import { COURSES, CourseId } from '../data/instituteData';
+import { CourseId } from '../data/instituteData';
+import { useInstituteData } from '../context/InstituteDataContext';
 import { ModalType } from './Navbar';
 import { CourseVectorArt } from './VectorIllustrations';
 import { Reveal } from './MotionPrimitives';
@@ -33,6 +34,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
   onOpenModal,
   onExploreSyllabus,
 }) => {
+  const { courses: COURSES } = useInstituteData();
   const [activeFilter, setActiveFilter] = useState<'all' | CourseId>('all');
 
   const filteredCourses =
@@ -49,14 +51,14 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
             Specialized Career Tracks
           </span>
-          <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221] tracking-tight">
+          <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#000000] tracking-tight">
             Choose Your Dedicated Career Course
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Every program at Yellow Learning is an independent, deep-dive certification track
             taught by active industry practitioners&mdash;available in both{' '}
-            <strong className="text-slate-900">Pan-India Live Online</strong> and{' '}
-            <strong className="text-slate-900">Offline Classroom</strong> modes.
+            <strong className="text-black">Pan-India Live Online</strong> and{' '}
+            <strong className="text-black">Offline Classroom</strong> modes.
           </p>
         </div>
 
@@ -77,7 +79,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                 onClick={() => setActiveFilter(tab.id as 'all' | CourseId)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B1221] text-[#FACC15] shadow-sm'
+                    ? 'bg-[#000000] text-[#FACC15] shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800'
                 }`}
               >
@@ -112,7 +114,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                       <div
                         className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
                           course.isFlagship
-                            ? 'bg-[#0B1221] text-[#FACC15]'
+                            ? 'bg-[#000000] text-[#FACC15]'
                             : 'bg-amber-100 text-amber-700'
                         }`}
                       >
@@ -122,13 +124,13 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         <span
                           className={`inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                             course.isFlagship
-                              ? 'bg-[#0B1221] text-amber-400'
+                              ? 'bg-[#000000] text-amber-400'
                               : 'bg-amber-100/80 text-amber-800'
                           }`}
                         >
                           {course.badge}
                         </span>
-                        <h3 className="font-display font-extrabold text-xl text-[#0B1221] mt-1 leading-snug">
+                        <h3 className="font-display font-extrabold text-xl text-[#000000] mt-1 leading-snug">
                           {course.title}
                         </h3>
                       </div>
@@ -149,7 +151,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         <Clock className="w-3 h-3 text-amber-600" />
                         Duration
                       </div>
-                      <div className="text-xs font-bold text-slate-900 mt-0.5">
+                      <div className="text-xs font-bold text-black mt-0.5">
                         {course.duration.split(' (')[0]}
                       </div>
                     </div>
@@ -158,7 +160,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         <Laptop className="w-3 h-3 text-amber-600" />
                         Format
                       </div>
-                      <div className="text-xs font-bold text-slate-900 mt-0.5">
+                      <div className="text-xs font-bold text-black mt-0.5">
                         Online &amp; Offline
                       </div>
                     </div>
@@ -167,7 +169,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         <Wrench className="w-3 h-3 text-amber-600" />
                         Stack
                       </div>
-                      <div className="text-xs font-bold text-slate-900 mt-0.5">
+                      <div className="text-xs font-bold text-black mt-0.5">
                         {course.toolsCount}
                       </div>
                     </div>
@@ -176,7 +178,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                         <FolderKanban className="w-3 h-3 text-amber-600" />
                         Output
                       </div>
-                      <div className="text-xs font-bold text-slate-900 mt-0.5">
+                      <div className="text-xs font-bold text-black mt-0.5">
                         {course.projectsCount}
                       </div>
                     </div>
@@ -216,7 +218,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
               <div className="px-6 sm:px-7 py-5 bg-slate-50/90 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <span className="font-display font-extrabold text-2xl text-[#0B1221]">
+                    <span className="font-display font-extrabold text-2xl text-[#000000]">
                       {course.fee}
                     </span>
                     <span className="text-xs font-medium text-slate-500">(incl. GST)</span>
@@ -230,7 +232,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenModal('brochure', course.id)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-slate-900 text-slate-800 font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-black text-slate-800 font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     Brochure
@@ -238,7 +240,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onExploreSyllabus(course.id)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#0B1221] font-bold text-xs sm:text-sm whitespace-nowrap shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F5B800] hover:bg-[#E5A800] text-[#000000] font-bold text-xs sm:text-sm whitespace-nowrap shadow-xs transition-colors cursor-pointer"
                   >
                     View Syllabus
                     <ArrowRight className="w-4 h-4 shrink-0" />

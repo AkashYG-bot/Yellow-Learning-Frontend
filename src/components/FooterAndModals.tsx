@@ -11,8 +11,18 @@ import {
   MessageCircle,
   Lock,
   Building2,
+  Award,
+  Loader2,
 } from 'lucide-react';
-import { COURSES, CourseId } from '../data/instituteData';
+import { CourseId } from '../data/instituteData';
+import { useInstituteData } from '../context/InstituteDataContext';
+import {
+  requestStudentOtp,
+  submitPublicLead,
+  submitRecruiterInquiry,
+  verifyStudentOtp,
+  type StudentSessionProfile,
+} from '../lib/api';
 import { ModalType } from './Navbar';
 import { YellowLearningLogoMark } from './BrandMarks';
 
@@ -31,6 +41,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
   onCloseModal,
   onSelectCourseCurriculum,
 }) => {
+  const { courses: COURSES, contact } = useInstituteData();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -38,10 +49,24 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
   const [mode, setMode] = useState('Live Online Cohort');
   const [company, setCompany] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
+
+  // Student LMS 2-Step OTP Login State
+  const [otpStep, setOtpStep] = useState<'email' | 'verify' | 'authenticated'>('email');
+  const [otpCode, setOtpCode] = useState('');
+  const [otpHint, setOtpHint] = useState('');
+  const [studentProfile, setStudentProfile] = useState<StudentSessionProfile | null>(null);
 
   useEffect(() => {
     setCourse(preselectedCourse);
     setSubmitted(false);
+    setSubmitting(false);
+    setFormError('');
+    setOtpStep('email');
+    setOtpCode('');
+    setOtpHint('');
+    setStudentProfile(null);
   }, [preselectedCourse, activeModal]);
 
   useEffect(() => {
@@ -54,17 +79,69 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeModal, onCloseModal]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setFormError('');
+    setSubmitting(true);
+
+    try {
+      if (activeModal === 'login') {
+        if (otpStep === 'email') {
+          const res = await requestStudentOtp(email.trim());
+          setOtpHint(
+            res.devPreviewOtp
+              ? `${res.message} (Testing OTP: ${res.devPreviewOtp})`
+              : res.message
+          );
+          setOtpStep('verify');
+        } else if (otpStep === 'verify') {
+          const profile = await verifyStudentOtp(email.trim(), otpCode.trim());
+          setStudentProfile(profile);
+          setOtpStep('authenticated');
+        }
+        return;
+      }
+
+      if (activeModal === 'hire') {
+        await submitRecruiterInquiry({
+          name: name.trim(),
+          phone: phone.trim(),
+          workEmail: email.trim(),
+          companyName: company.trim(),
+          hiringTracks: ['Digital Marketing', 'AI Tools', 'Graphic Designing', 'Video Editing'],
+        });
+        setSubmitted(true);
+        return;
+      }
+
+      const sourceMap = {
+        apply: 'apply_counseling',
+        brochure: 'brochure_download',
+        demo: 'free_demo',
+      } as const;
+
+      await submitPublicLead({
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        courseSlug: course,
+        mode,
+        source: activeModal && activeModal in sourceMap ? sourceMap[activeModal as keyof typeof sourceMap] : 'apply_counseling',
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <>
-      {/* Final High-Conversion CTA Banner (Digital Scholar Closing Block) */}
-      <section className="py-14 lg:py-20 bg-gradient-to-r from-[#FACC15] via-[#F5B800] to-[#F59E0B] text-[#0B1221]">
+      {/* Final High-Conversion CTA Banner (Clean White Backdrop + Pure Black Card) */}
+      <section className="pt-4 pb-14 lg:pt-6 lg:pb-18 bg-white text-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-[#0B1221] text-white p-8 sm:p-12 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="rounded-3xl bg-[#000000] text-white p-8 sm:p-12 shadow-2xl border border-neutral-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
@@ -82,7 +159,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenModal('apply', 'digital-marketing')}
-                className="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-amber-400 text-[#0B1221] font-extrabold text-sm px-6 py-3.5 rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#F5B800] hover:bg-amber-400 text-[#000000] font-extrabold text-sm px-6 py-3.5 rounded-xl transition-colors cursor-pointer"
               >
                 Apply Now
                 <ArrowRight className="w-4 h-4" />
@@ -101,9 +178,9 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
       </section>
 
       {/* Multi-Column Institute Footer (Digital Scholar Pattern) */}
-      <footer className="bg-[#070C17] text-slate-300 pt-14 pb-24 lg:pb-16 border-t border-slate-800">
+      <footer className="bg-[#000000] text-slate-300 pt-14 pb-24 lg:pb-16 border-t border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
               <div className="flex items-center gap-2.5">
@@ -125,15 +202,15 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
               <div className="space-y-2 text-xs text-slate-400">
                 <div className="flex items-center gap-2">
                   <PhoneCall className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Admissions Helpline: +91 98765 43210 (Mon–Sat, 10 AM – 8 PM)</span>
+                  <span>Admissions Helpline: {contact.helplinePhone} (Mon–Sat, 10 AM – 8 PM)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>admissions@yellowlearning.in</span>
+                  <span>{contact.admissionsEmail}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Pan-India Live Online &amp; Studio Campuses</span>
+                  <span>{contact.campusesLabel}</span>
                 </div>
               </div>
             </div>
@@ -200,7 +277,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenModal('brochure', 'digital-marketing')}
-                className="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl border border-slate-700 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-black hover:bg-neutral-900 text-white font-semibold text-xs py-2.5 px-4 rounded-xl border border-neutral-700 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4 text-amber-400" />
                 Download 2026 Brochure
@@ -208,7 +285,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenModal('hire')}
-                className="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl border border-slate-700 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-black hover:bg-neutral-900 text-white font-semibold text-xs py-2.5 px-4 rounded-xl border border-neutral-700 transition-colors cursor-pointer"
               >
                 <Building2 className="w-4 h-4 text-amber-400" />
                 Hire Yellow Learning Grads
@@ -216,7 +293,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenModal('login')}
-                className="w-full inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/5 text-slate-300 font-semibold text-xs py-2.5 px-4 rounded-xl border border-slate-800 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/5 text-slate-300 font-semibold text-xs py-2.5 px-4 rounded-xl border border-neutral-800 transition-colors cursor-pointer"
               >
                 <Lock className="w-4 h-4 text-slate-400" />
                 Student LMS Login
@@ -250,11 +327,11 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
       </button>
 
       {/* Mobile Sticky Bottom Conversion Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B1221] border-t border-slate-800 px-3 py-2.5 grid grid-cols-2 gap-2.5 shadow-2xl">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#000000] border-t border-neutral-800 px-3 py-2.5 grid grid-cols-2 gap-2.5 shadow-2xl">
         <button
           type="button"
           onClick={() => onOpenModal('brochure', 'digital-marketing')}
-          className="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 bg-black text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer"
         >
           <Download className="w-3.5 h-3.5 text-amber-400" />
           Brochure
@@ -262,7 +339,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
         <button
           type="button"
           onClick={() => onOpenModal('apply', 'digital-marketing')}
-          className="inline-flex items-center justify-center gap-1.5 bg-[#F5B800] text-[#0B1221] font-extrabold text-xs py-2.5 rounded-lg cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 bg-[#F5B800] text-[#000000] font-extrabold text-xs py-2.5 rounded-lg cursor-pointer"
         >
           Apply Now
           <ArrowRight className="w-3.5 h-3.5" />
@@ -274,14 +351,14 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs"
           onClick={(e) => {
             if (e.target === e.currentTarget) onCloseModal();
           }}
         >
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-modal-in">
             {/* Modal Header */}
-            <div className="bg-[#0B1221] text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-[#000000] text-white px-6 py-4 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-amber-400">
                   Yellow Learning
@@ -311,7 +388,7 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
                   <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="font-display font-extrabold text-xl text-[#0B1221]">
+                  <h4 className="font-display font-extrabold text-xl text-[#000000]">
                     {activeModal === 'login' ? 'OTP Sent to Registered Email' : 'Thank You! You’re All Set.'}
                   </h4>
                   <p className="text-sm text-slate-600 max-w-xs mx-auto">
@@ -326,13 +403,70 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
                   <button
                     type="button"
                     onClick={onCloseModal}
-                    className="mt-2 inline-flex items-center justify-center bg-[#0B1221] text-white font-bold text-sm px-6 py-2.5 rounded-xl cursor-pointer"
+                    className="mt-2 inline-flex items-center justify-center bg-[#000000] text-white font-bold text-sm px-6 py-2.5 rounded-xl cursor-pointer"
                   >
                     Done
                   </button>
                 </div>
+              ) : activeModal === 'login' && otpStep === 'authenticated' && studentProfile ? (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-display font-bold text-sm text-[#000000]">
+                        Welcome back, {studentProfile.name}
+                      </div>
+                      <div className="text-xs text-slate-600">{studentProfile.email}</div>
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-xs">
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-500">Enrolled Track</span>
+                      <span className="font-bold text-[#000000] text-right">
+                        {studentProfile.courseTitle}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-500">Cohort Batch</span>
+                      <span className="font-semibold text-slate-800">{studentProfile.batchLabel}</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-500">Learning Mode</span>
+                      <span className="font-semibold text-slate-800">{studentProfile.mode}</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-500">Fee Status</span>
+                      <span className="font-bold uppercase text-emerald-700">
+                        {studentProfile.paymentStatus.replace('_', ' ')}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-2 pt-2 border-t border-slate-200">
+                      <span className="text-slate-500 inline-flex items-center gap-1">
+                        <Award className="w-3.5 h-3.5 text-amber-600" />
+                        Certificate ID
+                      </span>
+                      <span className="font-mono font-bold text-[#000000]">
+                        {studentProfile.certificateId}{' '}
+                        {studentProfile.certificateIssued ? '(Issued)' : '(In Progress)'}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onCloseModal}
+                    className="w-full bg-[#000000] text-white font-bold text-sm py-2.5 rounded-xl cursor-pointer"
+                  >
+                    Close Student Summary
+                  </button>
+                </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5">
+                  {formError && (
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+                      {formError}
+                    </div>
+                  )}
+
                   {activeModal === 'login' ? (
                     <>
                       <div>
@@ -343,17 +477,46 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
                           id="m-login-email"
                           type="email"
                           required
-                          placeholder="student@yellowlearning.in"
+                          disabled={otpStep === 'verify'}
+                          placeholder="aarav.sharma@yellowlearning.in"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500"
+                          className="w-full rounded-xl border border-slate-300 disabled:bg-slate-100 px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500"
                         />
                       </div>
+
+                      {otpStep === 'verify' && (
+                        <>
+                          {otpHint && (
+                            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+                              {otpHint}
+                            </div>
+                          )}
+                          <div>
+                            <label htmlFor="m-login-otp" className="block text-xs font-bold text-slate-700 mb-1">
+                              6-Digit One-Time Code
+                            </label>
+                            <input
+                              id="m-login-otp"
+                              type="text"
+                              required
+                              maxLength={6}
+                              placeholder="Enter 6-digit OTP"
+                              value={otpCode}
+                              onChange={(e) => setOtpCode(e.target.value)}
+                              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono tracking-widest focus:outline-none focus:border-amber-500"
+                            />
+                          </div>
+                        </>
+                      )}
+
                       <button
                         type="submit"
-                        className="w-full bg-[#F5B800] hover:bg-amber-400 text-[#0B1221] font-extrabold text-sm py-3 rounded-xl transition-colors cursor-pointer"
+                        disabled={submitting}
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] hover:bg-amber-400 disabled:opacity-60 text-[#000000] font-extrabold text-sm py-3 rounded-xl transition-colors cursor-pointer"
                       >
-                        Send One-Time Login Link
+                        {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                        {otpStep === 'email' ? 'Send 6-Digit Login OTP' : 'Verify OTP & Open Dashboard'}
                       </button>
                     </>
                   ) : (
@@ -458,16 +621,26 @@ export const FooterAndModals: React.FC<FooterAndModalsProps> = ({
 
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] hover:bg-amber-400 text-[#0B1221] font-extrabold text-sm py-3 rounded-xl shadow-sm transition-colors cursor-pointer"
+                        disabled={submitting}
+                        className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] hover:bg-amber-400 disabled:opacity-60 text-[#000000] font-extrabold text-sm py-3 rounded-xl shadow-sm transition-colors cursor-pointer"
                       >
-                        {activeModal === 'brochure'
-                          ? 'Unlock & Download Brochure PDF'
-                          : activeModal === 'demo'
-                            ? 'Reserve My Free Demo Seat'
-                            : activeModal === 'hire'
-                              ? 'Request Candidate Portfolios'
-                              : 'Submit Application Request'}
-                        <ArrowRight className="w-4 h-4" />
+                        {submitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            Submitting...
+                          </>
+                        ) : (
+                          <>
+                            {activeModal === 'brochure'
+                              ? 'Unlock & Download Brochure PDF'
+                              : activeModal === 'demo'
+                                ? 'Reserve My Free Demo Seat'
+                                : activeModal === 'hire'
+                                  ? 'Request Candidate Portfolios'
+                                  : 'Submit Application Request'}
+                            <ArrowRight className="w-4 h-4" />
+                          </>
+                        )}
                       </button>
                     </>
                   )}

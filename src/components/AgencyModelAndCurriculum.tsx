@@ -11,12 +11,8 @@ import {
   ShieldCheck,
   Briefcase,
 } from 'lucide-react';
-import {
-  AGENCY_PILLARS,
-  COURSES,
-  TOOL_CATEGORIES,
-  CourseId,
-} from '../data/instituteData';
+import { AGENCY_PILLARS, CourseId } from '../data/instituteData';
+import { useInstituteData } from '../context/InstituteDataContext';
 import { ModalType } from './Navbar';
 import { ToolBrandBadge, YellowLearningLogoMark } from './BrandMarks';
 import { SectionWave } from './VectorIllustrations';
@@ -33,6 +29,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
   onSelectCourseId,
   onOpenModal,
 }) => {
+  const { courses: COURSES, toolCategories: TOOL_CATEGORIES } = useInstituteData();
   const [openModuleIdx, setOpenModuleIdx] = useState<number>(0);
   const [activeToolTab, setActiveToolTab] = useState<string>('marketing');
 
@@ -48,10 +45,10 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
 
   return (
     <>
-      <SectionWave fromBg="#FFFFFF" toBg="#0B1221" />
+      <SectionWave fromBg="#FFFFFF" toBg="#000000" />
 
       {/* 1. Digital Scholar Signature Dark Section: Agency-Styled Practical Training */}
-      <section className="py-14 lg:py-22 bg-[#0B1221] text-white relative overflow-hidden">
+      <section className="py-14 lg:py-22 bg-[#000000] text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Image + Overlay Stats */}
@@ -76,12 +73,12 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                   alt="Students pitching digital campaigns inside a Yellow Learning agency pod classroom"
                   className="w-full aspect-[16/10] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1221]/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
                   <span className="text-xs font-semibold text-white">
                     Live Weekly Campaign &amp; Portfolio Pitch Days
                   </span>
-                  <span className="text-[11px] font-bold bg-[#F5B800] text-[#0B1221] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold bg-[#F5B800] text-[#000000] px-2.5 py-0.5 rounded-full">
                     Max 25 / Pod
                   </span>
                 </div>
@@ -92,7 +89,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {AGENCY_PILLARS.map((pillar, idx) => (
                 <Reveal key={pillar.step} delayMs={idx * 80}>
-                  <div className="h-full rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/50 hover:-translate-y-1 p-6 transition-all duration-300">
+                  <div className="h-full rounded-2xl bg-black border border-neutral-800 hover:border-amber-400/50 hover:-translate-y-1 p-6 transition-all duration-300">
                     <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 font-display font-extrabold text-sm text-amber-400 mb-4">
                       {pillar.step}
                     </div>
@@ -110,7 +107,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
         </div>
       </section>
 
-      <SectionWave fromBg="#0B1221" toBg="#FFFDF7" />
+      <SectionWave fromBg="#000000" toBg="#FFFDF7" />
 
       {/* 2. Interactive Multi-Course Curriculum & Syllabus Explorer */}
       <section id="curriculum" className="py-16 lg:py-24 bg-[#FFFDF7] border-b border-amber-100">
@@ -121,7 +118,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                 <Layers className="w-3.5 h-3.5" />
                 2026 Industry-Vetted Curriculum
               </span>
-              <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221] tracking-tight">
+              <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#000000] tracking-tight">
                 Module-by-Module Syllabus Explorer
               </h2>
               <p className="mt-2 text-slate-600 text-sm sm:text-base">
@@ -141,7 +138,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                     onClick={() => handleCourseTabChange(course.id)}
                     className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0B1221] text-[#FACC15] shadow-md'
+                        ? 'bg-[#000000] text-[#FACC15] shadow-md'
                         : 'bg-white border border-slate-200 text-slate-700 hover:border-amber-400'
                     }`}
                   >
@@ -176,14 +173,14 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                         <span
                           className={`w-9 h-9 rounded-xl font-display font-extrabold text-sm flex items-center justify-center shrink-0 ${
                             isOpen
-                              ? 'bg-[#F5B800] text-[#0B1221]'
+                              ? 'bg-[#F5B800] text-[#000000]'
                               : 'bg-slate-100 text-slate-700'
                           }`}
                         >
                           {mod.number}
                         </span>
                         <div className="min-w-0">
-                          <h3 className="font-display font-bold text-sm sm:text-base text-[#0B1221]">
+                          <h3 className="font-display font-bold text-sm sm:text-base text-[#000000]">
                             {mod.title}
                           </h3>
                           <span className="text-xs font-semibold text-slate-500">
@@ -229,7 +226,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
 
             {/* Right 4 cols: Sticky Course Snapshot & Brochure Card */}
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <div className="rounded-2xl bg-[#0B1221] text-white p-6 shadow-xl border border-slate-800">
+              <div className="rounded-2xl bg-[#000000] text-white p-6 shadow-xl border border-neutral-800">
                 <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
                   {activeCourse.badge}
                 </span>
@@ -274,7 +271,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                   <button
                     type="button"
                     onClick={() => onOpenModal('brochure', activeCourse.id)}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] hover:bg-amber-400 text-[#0B1221] font-bold text-sm py-3 px-4 rounded-xl transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#F5B800] hover:bg-amber-400 text-[#000000] font-bold text-sm py-3 px-4 rounded-xl transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Download Full Syllabus PDF
@@ -301,7 +298,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
             <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
               Hands-On Production Stack
             </span>
-            <h2 className="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221]">
+            <h2 className="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-[#000000]">
               50+ Industry Tools You Master Across Our Tracks
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-slate-600">
@@ -318,7 +315,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                 onClick={() => setActiveToolTab(cat.id)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeToolTab === cat.id
-                    ? 'bg-[#F5B800] text-[#0B1221] shadow-xs'
+                    ? 'bg-[#F5B800] text-[#000000] shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -336,7 +333,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                 >
                   <ToolBrandBadge name={tool.name} />
                   <div className="min-w-0">
-                    <div className="font-display font-bold text-sm text-slate-900 truncate">
+                    <div className="font-display font-bold text-sm text-black truncate">
                       {tool.name}
                     </div>
                     <div className="text-xs text-slate-500 truncate">{tool.role}</div>
@@ -357,7 +354,7 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                 <Award className="w-3.5 h-3.5" />
                 Verified Industry Credentials
               </span>
-              <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#0B1221]">
+              <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl text-[#000000]">
                 Earn Shareable Certificates Backed by Live Portfolios
               </h2>
               <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -388,8 +385,8 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
 
             {/* Realistic Visual Certificate Card */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-[#0B1221] p-2 shadow-2xl">
-                <div className="rounded-xl bg-gradient-to-br from-[#FFFDF4] via-white to-amber-50/70 border-2 border-amber-400/70 p-6 sm:p-8 text-[#0B1221]">
+              <div className="rounded-2xl bg-[#000000] p-2 shadow-2xl">
+                <div className="rounded-xl bg-gradient-to-br from-[#FFFDF4] via-white to-amber-50/70 border-2 border-amber-400/70 p-6 sm:p-8 text-[#000000]">
                   <div className="flex items-center justify-between border-b border-amber-200 pb-4">
                     <div className="flex items-center gap-2.5">
                       <YellowLearningLogoMark className="w-9 h-9" />
@@ -409,20 +406,20 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
                     <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
                       Certificate of Excellence
                     </div>
-                    <div className="mt-2 font-display font-extrabold text-2xl text-[#0B1221]">
+                    <div className="mt-2 font-display font-extrabold text-2xl text-[#000000]">
                       Aarav Sharma
                     </div>
                     <p className="mt-2 text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
                       Has successfully completed the agency-styled live cohort &amp; capstone
                       evaluation in{' '}
-                      <strong className="text-[#0B1221]">{activeCourse.title}</strong> with
+                      <strong className="text-[#000000]">{activeCourse.title}</strong> with
                       verified practical projects.
                     </p>
                   </div>
 
                   <div className="flex items-end justify-between pt-4 border-t border-slate-200 text-xs">
                     <div>
-                      <div className="font-display font-bold text-slate-900">Academic Director</div>
+                      <div className="font-display font-bold text-black">Academic Director</div>
                       <div className="text-[11px] text-slate-500">Yellow Learning India</div>
                     </div>
                     <div className="text-right">

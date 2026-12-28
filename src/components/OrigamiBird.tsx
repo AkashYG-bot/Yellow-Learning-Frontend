@@ -1,23 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const BIRD_TIPS = [
+const KITE_TIPS = [
   'Welcome to Yellow Learning!',
   'New cohorts start 12 Jan 2027',
   '4 dedicated career tracks ready',
   'Free live demo every weekend',
-  'Click me anytime to soar again',
+  'Click the kite to soar again!',
 ];
 
-// Graceful sweeping arrival curve ending smoothly at perch (208, 44)
+// Graceful sweeping breeze arrival curve ending smoothly at perch (206, 40)
 const ARRIVAL_PATH =
-  'M -24 80 C 28 84, 72 20, 122 30 C 156 36, 174 58, 208 44';
+  'M -24 80 C 28 84, 72 20, 122 30 C 156 36, 174 56, 206 40';
 
-// True continuous 360° graceful loop-de-loop starting & ending smoothly at perch (208, 44)
+// True continuous 360° wind loop starting & ending smoothly at perch (206, 40)
 const SOAR_LOOP_PATH =
-  'M 208 44 C 242 40, 246 8, 204 8 C 166 8, 152 46, 182 68 C 202 82, 224 66, 208 44';
+  'M 206 40 C 240 36, 244 8, 202 8 C 166 8, 152 44, 182 66 C 200 78, 222 62, 206 40';
 
-const PERCH_X = 208;
-const PERCH_Y = 44;
+const PERCH_X = 206;
+const PERCH_Y = 40;
+const REST_TILT_DEG = 26; // Classic kite angle leaning upward into the breeze
 
 function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -28,7 +29,7 @@ function easeOutQuart(t: number): number {
 }
 
 function lerpAngleDeg(current: number, target: number, factor: number): number {
-  let diff = ((target - current + 540) % 360) - 180;
+  const diff = ((target - current + 540) % 360) - 180;
   return current + diff * factor;
 }
 
@@ -37,31 +38,29 @@ interface OrigamiBirdProps {
 }
 
 /**
- * Silky 60fps Golden Swallow Mascot
- * Driven by true SVGPathElement.getPointAtLength() + damped wingbeat physics
+ * Silky 60fps Interactive Golden Kite
+ * Driven by SVGPathElement.getPointAtLength() + breezy tail-flutter physics
  * inside requestAnimationFrame for completely fluid, zero-snap motion.
  */
 export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
   const arrivalPathRef = useRef<SVGPathElement>(null);
   const soarPathRef = useRef<SVGPathElement>(null);
   const trailPathRef = useRef<SVGPathElement>(null);
-  const birdGroupRef = useRef<SVGGElement>(null);
-  const frontWingRef = useRef<SVGGElement>(null);
-  const backWingRef = useRef<SVGGElement>(null);
-  const tailRef = useRef<SVGGElement>(null);
+  const kiteGroupRef = useRef<SVGGElement>(null);
+  const tailFinRef = useRef<SVGGElement>(null);
+  const ribbonRef = useRef<SVGGElement>(null);
 
   const [tipIndex, setTipIndex] = useState(0);
   const [showBubble, setShowBubble] = useState(false);
 
-  // Mutable animation state (keeps 60-120fps loop completely outside React re-renders)
   const animState = useRef({
     mode: 'arriving' as 'arriving' | 'resting' | 'soaring',
     modeStartTime: 0,
     x: -24,
     y: 80,
-    angle: -14,
-    wingPhase: 0,
-    wingAmp: 1,
+    angle: 18,
+    breezePhase: 0,
+    breezeAmp: 1,
     hovered: false,
     pointerDx: 0,
     pointerDy: 0,
@@ -78,20 +77,18 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
     const arrivalLen = arrivalEl.getTotalLength();
     const soarLen = soarEl.getTotalLength();
 
-    // Initialize crisp dashed trail mask
     trailEl.style.strokeDasharray = `${arrivalLen}`;
 
     if (reducedMotion) {
       animState.current.mode = 'resting';
       animState.current.x = PERCH_X;
       animState.current.y = PERCH_Y;
-      animState.current.angle = 0;
-      animState.current.wingAmp = 0;
+      animState.current.angle = REST_TILT_DEG;
       trailEl.style.strokeDashoffset = '0';
-      if (birdGroupRef.current) {
-        birdGroupRef.current.setAttribute(
+      if (kiteGroupRef.current) {
+        kiteGroupRef.current.setAttribute(
           'transform',
-          `translate(${PERCH_X}, ${PERCH_Y}) rotate(0)`
+          `translate(${PERCH_X}, ${PERCH_Y}) rotate(${REST_TILT_DEG})`
         );
       }
       return;
@@ -108,12 +105,12 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
 
       let targetX = PERCH_X;
       let targetY = PERCH_Y;
-      let targetAngle = 0;
-      let targetWingAmp = 0;
-      let wingFreq = 9.5;
+      let targetAngle = REST_TILT_DEG;
+      let targetBreezeAmp = 0.45;
+      let breezeFreq = 3.6;
 
       if (s.mode === 'arriving') {
-        const duration = 2.5; // Silky, calm sweeping entry glide
+        const duration = 2.4;
         const rawT = Math.min((now - s.modeStartTime) / (duration * 1000), 1);
         const eased = easeOutQuart(rawT);
 
@@ -127,17 +124,15 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
         targetY = pt.y;
 
         if (Math.hypot(dx, dy) > 0.05) {
-          const rawDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-          // Blend gently to level 0° during the final 22% landing glide
-          const landBlend = rawT > 0.78 ? (rawT - 0.78) / 0.22 : 0;
-          targetAngle = rawDeg * (1 - landBlend);
+          // Align kite nose gently along the flight tangent (+90° since kite nose points up)
+          const tangentDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 68;
+          const settleBlend = rawT > 0.72 ? (rawT - 0.72) / 0.28 : 0;
+          targetAngle = tangentDeg * (1 - settleBlend) + REST_TILT_DEG * settleBlend;
         }
 
-        // Smooth wingbeats tapering gently into a serene coasting landing
-        targetWingAmp = rawT < 0.7 ? 1.0 : Math.max(0, (1 - rawT) / 0.3);
-        wingFreq = 9.8;
+        targetBreezeAmp = rawT < 0.75 ? 1.15 : 0.45 + 0.7 * ((1 - rawT) / 0.25);
+        breezeFreq = 7.5;
 
-        // Paint the dotted trail right behind the bird's tail
         trailEl.style.strokeDashoffset = `${Math.max(0, arrivalLen * (1 - eased))}`;
 
         if (rawT >= 1) {
@@ -145,7 +140,7 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
           s.modeStartTime = now;
         }
       } else if (s.mode === 'soaring') {
-        const duration = 1.95;
+        const duration = 1.9;
         const rawT = Math.min((now - s.modeStartTime) / (duration * 1000), 1);
         const eased = easeInOutCubic(rawT);
 
@@ -159,70 +154,61 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
         targetY = pt.y;
 
         if (Math.hypot(dx, dy) > 0.05) {
-          const rawDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-          const landBlend = rawT > 0.84 ? (rawT - 0.84) / 0.16 : 0;
-          targetAngle = rawDeg * (1 - landBlend);
+          const tangentDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 68;
+          const settleBlend = rawT > 0.82 ? (rawT - 0.82) / 0.18 : 0;
+          targetAngle = tangentDeg * (1 - settleBlend) + REST_TILT_DEG * settleBlend;
         }
 
-        // Fluid takeoff -> gliding apex -> gentle settle
-        targetWingAmp =
-          rawT < 0.14
-            ? rawT / 0.14
-            : rawT > 0.76
-              ? Math.max(0, (1 - rawT) / 0.24)
-              : 1.0;
-        wingFreq = 11.4;
+        targetBreezeAmp = 1.3;
+        breezeFreq = 9.2;
 
         if (rawT >= 1) {
           s.mode = 'resting';
           s.modeStartTime = now;
         }
       } else {
-        // Serene perched idle state: gentle breathing bob + subtle cursor curiosity
+        // Gentle floating kite sway in the breeze + playful cursor tug on hover
         const idleSec = (now - s.modeStartTime) / 1000;
-        const breathY = Math.sin(idleSec * 1.65) * 2.2;
-        const hoverLift = s.hovered ? -3.2 : 0;
+        const floatY = Math.sin(idleSec * 1.8) * 3.0;
+        const floatX = Math.cos(idleSec * 1.15) * 2.2;
+        const hoverLift = s.hovered ? -4.0 : 0;
 
-        targetX = PERCH_X + (s.hovered ? s.pointerDx * 4 : 0);
-        targetY = PERCH_Y + breathY + hoverLift + (s.hovered ? s.pointerDy * 2.5 : 0);
-        targetAngle = Math.sin(idleSec * 1.05) * 2 + (s.hovered ? -5 + s.pointerDy * 4 : 0);
-        targetWingAmp = s.hovered ? 0.34 : 0.04;
-        wingFreq = s.hovered ? 8.2 : 2.0;
+        targetX = PERCH_X + floatX + (s.hovered ? s.pointerDx * 5.5 : 0);
+        targetY = PERCH_Y + floatY + hoverLift + (s.hovered ? s.pointerDy * 3.5 : 0);
+        targetAngle =
+          REST_TILT_DEG +
+          Math.sin(idleSec * 1.45) * 5.5 +
+          (s.hovered ? s.pointerDx * 8 - 4 : 0);
+        targetBreezeAmp = s.hovered ? 0.95 : 0.45;
+        breezeFreq = s.hovered ? 6.8 : 3.4;
       }
 
-      // Frame-rate independent exponential smoothing for pure liquid 60-120fps motion
-      const posSmooth = 1 - Math.exp(-16 * dt);
-      const rotSmooth = 1 - Math.exp(-12 * dt);
-      const ampSmooth = 1 - Math.exp(-7 * dt);
+      const posSmooth = 1 - Math.exp(-14 * dt);
+      const rotSmooth = 1 - Math.exp(-10 * dt);
+      const ampSmooth = 1 - Math.exp(-6 * dt);
 
       s.x += (targetX - s.x) * posSmooth;
       s.y += (targetY - s.y) * posSmooth;
       s.angle = lerpAngleDeg(s.angle, targetAngle, rotSmooth);
-      s.wingAmp += (targetWingAmp - s.wingAmp) * ampSmooth;
-      s.wingPhase += dt * wingFreq;
+      s.breezeAmp += (targetBreezeAmp - s.breezeAmp) * ampSmooth;
+      s.breezePhase += dt * breezeFreq;
 
-      // Apply transforms directly to SVG nodes (zero React re-render overhead)
-      if (birdGroupRef.current) {
-        birdGroupRef.current.setAttribute(
+      if (kiteGroupRef.current) {
+        kiteGroupRef.current.setAttribute(
           'transform',
           `translate(${s.x.toFixed(2)}, ${s.y.toFixed(2)}) rotate(${s.angle.toFixed(2)})`
         );
       }
 
-      // Natural two-wing phase-offset sine beat + resting wing fold
-      const restFold = (1 - Math.min(1, s.wingAmp * 1.4)) * 18;
-      const frontAngle = Math.sin(s.wingPhase) * 34 * s.wingAmp + restFold;
-      const backAngle = Math.sin(s.wingPhase - 0.55) * 28 * s.wingAmp + restFold * 0.7;
-      const tailSway = Math.sin(s.wingPhase * 0.5) * (3 + 4 * s.wingAmp);
+      // Gentle fluttering triangular tail fin + wavy ribbon bow
+      const finSway = Math.sin(s.breezePhase) * 9 * s.breezeAmp;
+      const ribbonSway = Math.sin(s.breezePhase - 0.7) * 14 * s.breezeAmp;
 
-      if (frontWingRef.current) {
-        frontWingRef.current.setAttribute('transform', `rotate(${frontAngle.toFixed(2)}, -2, 0)`);
+      if (tailFinRef.current) {
+        tailFinRef.current.setAttribute('transform', `rotate(${finSway.toFixed(2)}, 0, 15)`);
       }
-      if (backWingRef.current) {
-        backWingRef.current.setAttribute('transform', `rotate(${backAngle.toFixed(2)}, 2, -2)`);
-      }
-      if (tailRef.current) {
-        tailRef.current.setAttribute('transform', `rotate(${tailSway.toFixed(2)}, -10, 3)`);
+      if (ribbonRef.current) {
+        ribbonRef.current.setAttribute('transform', `rotate(${ribbonSway.toFixed(2)}, 0, 23)`);
       }
 
       rafId = requestAnimationFrame(frame);
@@ -238,7 +224,7 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
 
     s.mode = 'soaring';
     s.modeStartTime = performance.now();
-    setTipIndex((prev) => (prev + 1) % BIRD_TIPS.length);
+    setTipIndex((prev) => (prev + 1) % KITE_TIPS.length);
     setShowBubble(true);
 
     window.setTimeout(() => {
@@ -292,19 +278,19 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
               triggerSoarFlight();
             }
           }}
-          className="bg-[#0B1221] text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-lg border border-amber-400/40 hover:border-amber-400 transition-colors cursor-pointer flex items-center gap-1.5"
+          className="bg-[#000000] text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-lg border border-amber-400/40 hover:border-amber-400 transition-colors cursor-pointer flex items-center gap-1.5"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-          <span>{BIRD_TIPS[tipIndex]}</span>
+          <span>{KITE_TIPS[tipIndex]}</span>
         </button>
       </div>
 
-      {/* Interactive Bird Canvas */}
+      {/* Interactive Kite Canvas */}
       <button
         type="button"
         onClick={triggerSoarFlight}
-        aria-label="Interactive Yellow Learning Golden Swallow — click to watch it soar"
-        title="Click to watch me fly!"
+        aria-label="Interactive Yellow Learning Golden Kite — click to watch it soar"
+        title="Click to fly the kite!"
         className="relative flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-2xl cursor-pointer"
       >
         <svg
@@ -314,20 +300,13 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
           className="w-[185px] sm:w-[228px] h-auto overflow-visible"
         >
           <defs>
-            {/* Warm painterly golden swallow gradients */}
-            <linearGradient id="yl-bird-body" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FDE047" />
-              <stop offset="52%" stopColor="#F5B800" />
-              <stop offset="100%" stopColor="#D97706" />
-            </linearGradient>
-            <linearGradient id="yl-bird-wing-front" x1="0" y1="0" x2="0.8" y2="1">
+            <linearGradient id="yl-kite-left" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FEF08A" />
-              <stop offset="48%" stopColor="#FACC15" />
-              <stop offset="100%" stopColor="#EA580C" />
+              <stop offset="100%" stopColor="#F5B800" />
             </linearGradient>
-            <linearGradient id="yl-bird-wing-back" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#F59E0B" />
-              <stop offset="100%" stopColor="#B45309" />
+            <linearGradient id="yl-kite-right" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#D97706" />
             </linearGradient>
             <mask id="yl-trail-reveal-mask">
               <path
@@ -345,70 +324,74 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
           <path ref={arrivalPathRef} d={ARRIVAL_PATH} fill="none" stroke="none" />
           <path ref={soarPathRef} d={SOAR_LOOP_PATH} fill="none" stroke="none" />
 
-          {/* Crisp dotted flight trail revealed smoothly pixel-by-pixel behind the bird */}
+          {/* Crisp dotted breeze / kite-string trail revealed smoothly behind the kite */}
           <path
             d={ARRIVAL_PATH}
-            stroke="#64748B"
-            strokeWidth="1.65"
+            stroke="#525252"
+            strokeWidth="1.55"
             strokeLinecap="round"
             strokeDasharray="4.5 5.5"
-            opacity="0.68"
+            opacity="0.62"
             mask="url(#yl-trail-reveal-mask)"
           />
 
-          {/* Graceful Organic Golden Swallow (centered locally at 0,0 for smooth banking) */}
-          <g ref={birdGroupRef} transform={`translate(${PERCH_X}, ${PERCH_Y})`}>
-            {/* Far / Back Curved Wing */}
-            <g ref={backWingRef}>
-              <path
-                d="M 1 -2 C -4 -17, -19 -24, -27 -18 C -20 -11, -12 -5, -4 -1 Z"
-                fill="url(#yl-bird-wing-back)"
+          {/* Classic Indian Diamond Kite + Triangular Paper Tail (centered at 0,0) */}
+          <g ref={kiteGroupRef} transform={`translate(${PERCH_X}, ${PERCH_Y}) rotate(${REST_TILT_DEG})`}>
+            {/* Triangular Tail Fin (Tukkal) */}
+            <g ref={tailFinRef}>
+              <polygon
+                points="0,15 -7.5,24.5 7.5,24.5"
+                fill="#000000"
+                stroke="#000000"
+                strokeWidth="1"
+                strokeLinejoin="round"
               />
+              <polygon points="0,16.5 -4.2,23 4.2,23" fill="#F5B800" />
+
+              {/* Flowing Breezy Tail Ribbon with Tiny Bows */}
+              <g ref={ribbonRef}>
+                <path
+                  d="M 0 24.5 C -3 29.5, 4 33, 0.5 39"
+                  stroke="#000000"
+                  strokeWidth="1.35"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                {/* Ribbon Bow 1 */}
+                <polygon points="-4,30 0,31.2 -3.5,33" fill="#F5B800" />
+                <polygon points="4,30 0,31.2 3.5,33" fill="#F5B800" />
+                {/* Ribbon Bow 2 */}
+                <polygon points="-2.5,35.5 0.5,36.8 -2,38.2" fill="#000000" />
+                <polygon points="3.5,35.5 0.5,36.8 3,38.2" fill="#000000" />
+              </g>
             </g>
 
-            {/* Forked Swallow Tail */}
-            <g ref={tailRef}>
-              <path
-                d="M -9 2 C -17 4, -24 9, -27 12 C -21 10, -15 8, -11 6 C -16 10, -20 14, -22 17 C -16 14, -10 9, -6 5 Z"
-                fill="#D97706"
-              />
-            </g>
+            {/* Diamond Kite Body — Left & Right Facets */}
+            <polygon points="0,-19 -15,-1 0,16" fill="url(#yl-kite-left)" />
+            <polygon points="0,-19 15,-1 0,16" fill="url(#yl-kite-right)" />
 
-            {/* Sleek Curved Swallow Body */}
-            <path
-              d="M -12 3 C -8 -5, 4 -8, 13 -5 C 17 -4, 20 -1, 20 2 C 18 6, 12 8, 4 9 C -4 9, -9 7, -12 3 Z"
-              fill="url(#yl-bird-body)"
+            {/* Crisp Pure Black Outer Border */}
+            <polygon
+              points="0,-19 15,-1 0,16 -15,-1"
+              fill="none"
+              stroke="#000000"
+              strokeWidth="1.75"
+              strokeLinejoin="round"
             />
 
-            {/* Soft Warm Cream Chest Highlight */}
+            {/* Traditional Curved Cross-Spar & Center Spine */}
+            <line x1="0" y1="-18.5" x2="0" y2="15.5" stroke="#000000" strokeWidth="1.2" opacity="0.85" />
             <path
-              d="M 2 7.5 C 8 8, 15 6.5, 18 2.5 C 14 4.2, 8 4.8, 1 4.5 Z"
-              fill="#FFFBEB"
+              d="M -14.5 -1 Q 0 -7.5 14.5 -1"
+              stroke="#000000"
+              strokeWidth="1.2"
+              fill="none"
               opacity="0.85"
             />
 
-            {/* Refined Pointed Beak */}
-            <path d="M 19 -1.5 L 26 -0.2 L 19.5 2.4 Z" fill="#0B1221" />
-
-            {/* Expressive Eye + Tiny Catchlight */}
-            <circle cx="15.2" cy="-1.6" r="1.65" fill="#0B1221" />
-            <circle cx="15.8" cy="-2.1" r="0.55" fill="#FFFFFF" />
-
-            {/* Near / Front Swept Curved Wing */}
-            <g ref={frontWingRef}>
-              <path
-                d="M 4 0 C -3 -16, -20 -25, -31 -19 C -24 -9, -15 -2, -6 2 C -2 3.5, 2 2.5, 4 0 Z"
-                fill="url(#yl-bird-wing-front)"
-              />
-              {/* Soft subtle feather contour accent */}
-              <path
-                d="M -2 -3 C -10 -12, -19 -16, -26 -16"
-                stroke="#FFFBEB"
-                strokeWidth="1"
-                strokeLinecap="round"
-                opacity="0.65"
-              />
-            </g>
+            {/* Center Spar Knot Dot */}
+            <circle cx="0" cy="-4.2" r="1.9" fill="#000000" />
+            <circle cx="0" cy="-4.2" r="0.8" fill="#FEF08A" />
           </g>
         </svg>
       </button>

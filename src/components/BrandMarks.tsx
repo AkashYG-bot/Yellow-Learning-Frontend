@@ -15,9 +15,9 @@ export const YellowLearningLogoMark: React.FC<{ className?: string }> = ({
       {/* Bold geometric Y + L architectural mark */}
       <path
         d="M8.5 10H13.4L17.5 17.6L21.6 10H26.5L19.8 21.8V30H15.2V21.8L8.5 10Z"
-        fill="#0B1221"
+        fill="#000000"
       />
-      <path d="M24.5 25.4H32V30H24.5V25.4Z" fill="#0B1221" />
+      <path d="M24.5 25.4H32V30H24.5V25.4Z" fill="#000000" />
     </svg>
   </div>
 );
@@ -77,7 +77,7 @@ const TOOL_STYLE_MAP: Record<string, ToolStyle> = {
   n8n: { bg: '#FFF0F3', fg: '#EA4B71', label: 'n8n', type: 'n8n' },
   'Make.com': { bg: '#F5EEFF', fg: '#6D28D9', label: 'Mk', type: 'text' },
   'Zapier AI': { bg: '#FFF1EB', fg: '#FF4F00', label: 'Zp', type: 'text' },
-  NotebookLM: { bg: '#F1F5F9', fg: '#0F172A', label: 'NL', type: 'text' },
+  NotebookLM: { bg: '#F1F5F9', fg: '#000000', label: 'NL', type: 'text' },
   'Perplexity Pro': { bg: '#ECFEFF', fg: '#0E7490', label: 'Px', type: 'text' },
   Midjourney: { bg: '#F1F5F9', fg: '#1E293B', label: 'MJ', type: 'text' },
   HeyGen: { bg: '#F3EEFF', fg: '#6366F1', label: 'HG', type: 'text' },
@@ -107,7 +107,7 @@ const TOOL_STYLE_MAP: Record<string, ToolStyle> = {
 export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
   const style = TOOL_STYLE_MAP[name] ?? {
     bg: '#F1F5F9',
-    fg: '#0F172A',
+    fg: '#000000',
     label: name.slice(0, 2).toUpperCase(),
     type: 'text',
   };
@@ -248,12 +248,12 @@ export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
 const PARTNER_STYLES: Record<string, string> = {
   Nykaa: 'italic font-serif tracking-wide text-pink-700',
   Zomato: 'lowercase italic font-black tracking-tight text-red-600',
-  GroupM: 'font-extrabold tracking-tight text-slate-900',
-  Schbang: 'font-black tracking-tight text-slate-900',
+  GroupM: 'font-extrabold tracking-tight text-black',
+  Schbang: 'font-black tracking-tight text-black',
   Dentsu: 'lowercase font-extrabold tracking-wider text-slate-800',
   Swiggy: 'font-extrabold tracking-tight text-orange-600',
   Performics: 'font-bold tracking-wide uppercase text-xs text-slate-800',
-  Publicis: 'font-serif font-bold tracking-wide text-slate-900',
+  Publicis: 'font-serif font-bold tracking-wide text-black',
   Razorpay: 'italic font-extrabold tracking-tight text-blue-700',
   Mamaearth: 'lowercase font-bold tracking-tight text-emerald-700',
   boAt: 'font-black tracking-tight text-red-700',
@@ -261,7 +261,7 @@ const PARTNER_STYLES: Record<string, string> = {
   'Social Beat': 'font-bold tracking-tight text-rose-700',
   Flipkart: 'italic font-extrabold tracking-tight text-blue-600',
   Lenskart: 'lowercase font-extrabold tracking-tight text-teal-800',
-  'Pocket Aces': 'font-black uppercase text-xs tracking-wider text-slate-900',
+  'Pocket Aces': 'font-black uppercase text-xs tracking-wider text-black',
 };
 
 export const PartnerWordmark: React.FC<{ name: string }> = ({ name }) => (
