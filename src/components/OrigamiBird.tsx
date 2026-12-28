@@ -8,16 +8,16 @@ const KITE_TIPS = [
   'Click the kite to soar again!',
 ];
 
-// Graceful sweeping breeze arrival curve ending smoothly at perch (206, 40)
+// Graceful sweeping breeze arrival curve ending smoothly at perch (206, 34)
 const ARRIVAL_PATH =
-  'M -24 80 C 28 84, 72 20, 122 30 C 156 36, 174 56, 206 40';
+  'M -18 72 C 30 76, 74 16, 124 24 C 158 30, 174 48, 206 34';
 
-// True continuous 360° wind loop starting & ending smoothly at perch (206, 40)
+// True continuous 360° wind loop starting & ending smoothly at perch (206, 34)
 const SOAR_LOOP_PATH =
-  'M 206 40 C 240 36, 244 8, 202 8 C 166 8, 152 44, 182 66 C 200 78, 222 62, 206 40';
+  'M 206 34 C 240 30, 244 4, 202 4 C 166 4, 152 38, 182 58 C 200 70, 222 54, 206 34';
 
 const PERCH_X = 206;
-const PERCH_Y = 40;
+const PERCH_Y = 34;
 const REST_TILT_DEG = 26; // Classic kite angle leaning upward into the breeze
 
 function easeInOutCubic(t: number): number {
@@ -56,8 +56,9 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
   const animState = useRef({
     mode: 'arriving' as 'arriving' | 'resting' | 'soaring',
     modeStartTime: 0,
-    x: -24,
-    y: 80,
+    needsStartTime: true,
+    x: -18,
+    y: 72,
     angle: 18,
     breezePhase: 0,
     breezeAmp: 1,
@@ -95,13 +96,19 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
     }
 
     let rafId = 0;
-    let lastTime = performance.now();
-    animState.current.modeStartTime = lastTime;
+    let lastTime: number | null = null;
 
     const frame = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      if (lastTime === null) {
+        lastTime = now;
+      }
+      const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
       lastTime = now;
       const s = animState.current;
+      if (s.needsStartTime) {
+        s.modeStartTime = now;
+        s.needsStartTime = false;
+      }
 
       let targetX = PERCH_X;
       let targetY = PERCH_Y;
@@ -223,7 +230,7 @@ export const OrigamiBird: React.FC<OrigamiBirdProps> = ({ onTipClick }) => {
     if (s.mode === 'soaring') return;
 
     s.mode = 'soaring';
-    s.modeStartTime = performance.now();
+    s.needsStartTime = true;
     setTipIndex((prev) => (prev + 1) % KITE_TIPS.length);
     setShowBubble(true);
 

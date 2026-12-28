@@ -122,7 +122,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
                 <button
                   type="button"
                   onClick={() => onOpenModal('apply', 'digital-marketing')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#000000] hover:bg-black text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-slate-900/15 transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#000000] hover:bg-neutral-900 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all cursor-pointer"
                 >
                   Join Next Cohort
                   <ArrowRight className="w-4 h-4 text-amber-400" />

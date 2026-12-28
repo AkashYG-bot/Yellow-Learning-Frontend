@@ -95,35 +95,59 @@ export const AnimatedStat: React.FC<AnimatedStatProps> = ({
 
     let rafId = 0;
     let delayTimer = 0;
+    let completed = false;
+
+    const startCountUp = () => {
+      delayTimer = window.setTimeout(() => {
+        let start: number | null = null;
+
+        const tick = (now: number) => {
+          if (start === null) start = now;
+          const elapsed = Math.max(0, now - start);
+          const progress = Math.min(elapsed / durationMs, 1);
+          // Silky ease-out quartic curve so the climb is unmistakably visible and smooth
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const current = target * eased;
+
+          setDisplay(formatVal(progress < 1 ? current : target));
+
+          if (progress < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            completed = true;
+          }
+        };
+
+        rafId = requestAnimationFrame(tick);
+      }, delayMs);
+    };
+
+    const triggerOnce = () => {
+      if (hasAnimated.current) return;
+      hasAnimated.current = true;
+      startCountUp();
+    };
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      triggerOnce();
+      return () => {
+        window.clearTimeout(delayTimer);
+        cancelAnimationFrame(rafId);
+        if (!completed) {
+          hasAnimated.current = false;
+        }
+      };
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
+        if (entries[0]?.isIntersecting) {
           observer.unobserve(el);
-
-          delayTimer = window.setTimeout(() => {
-            const start = performance.now();
-
-            const tick = (now: number) => {
-              const elapsed = now - start;
-              const progress = Math.min(elapsed / durationMs, 1);
-              // Silky ease-out quartic curve so the climb is unmistakably visible and smooth
-              const eased = 1 - Math.pow(1 - progress, 4);
-              const current = target * eased;
-
-              setDisplay(formatVal(progress < 1 ? current : target));
-
-              if (progress < 1) {
-                rafId = requestAnimationFrame(tick);
-              }
-            };
-
-            rafId = requestAnimationFrame(tick);
-          }, delayMs);
+          triggerOnce();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.05 }
     );
 
     observer.observe(el);
@@ -131,11 +155,14 @@ export const AnimatedStat: React.FC<AnimatedStatProps> = ({
       observer.disconnect();
       window.clearTimeout(delayTimer);
       cancelAnimationFrame(rafId);
+      if (!completed) {
+        hasAnimated.current = false;
+      }
     };
   }, [target, prefix, suffix, decimals, durationMs, delayMs]);
 
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} className="inline-block tabular-nums">
       {display}
     </span>
   );
