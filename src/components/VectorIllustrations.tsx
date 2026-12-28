@@ -371,3 +371,40 @@ export const GuidanceVector: React.FC = () => (
     </g>
   </svg>
 );
+
+
+/**
+ * Hand-torn deckle paper edge divider for editorial pure-black cardstock bands.
+ */
+export const TornPaperEdge: React.FC<{
+  position: 'top' | 'bottom';
+  outerBg: string;
+  paperBg?: string;
+}> = ({ position, outerBg, paperBg = '#000000' }) => {
+  const isTop = position === 'top';
+  return (
+    <div
+      className="w-full overflow-hidden leading-none select-none pointer-events-none -my-px"
+      style={{ backgroundColor: outerBg }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1440 34"
+        preserveAspectRatio="none"
+        className={`w-full h-5 sm:h-7 block ${isTop ? '' : 'rotate-180'}`}
+      >
+        {/* Subtle torn paper deckle fiber edge */}
+        <path
+          d="M0,20 L24,14 L49,21 L76,12 L103,18 L131,9 L160,19 L188,13 L215,22 L244,11 L273,17 L304,8 L334,19 L365,12 L396,21 L428,10 L459,18 L491,11 L522,20 L554,9 L586,17 L618,12 L649,22 L682,10 L714,18 L747,8 L779,19 L811,11 L844,21 L876,10 L908,18 L941,9 L973,20 L1006,12 L1038,21 L1071,10 L1103,17 L1136,9 L1168,19 L1201,11 L1234,20 L1266,10 L1299,18 L1331,11 L1364,21 L1396,12 L1422,18 L1440,14 L1440,34 L0,34 Z"
+          fill="#262626"
+          opacity="0.28"
+        />
+        {/* Crisp hand-torn pure black paper contour */}
+        <path
+          d="M0,24 L18,18 L38,25 L62,15 L85,22 L112,13 L137,23 L165,16 L192,25 L220,14 L249,21 L278,12 L308,23 L338,16 L369,24 L399,14 L430,22 L462,15 L493,24 L525,13 L557,21 L588,16 L620,25 L652,14 L684,22 L716,12 L748,23 L781,15 L813,24 L846,14 L878,22 L911,13 L943,23 L976,16 L1008,25 L1041,14 L1073,21 L1106,13 L1138,23 L1171,15 L1204,24 L1236,14 L1269,22 L1301,15 L1334,25 L1366,16 L1399,22 L1424,17 L1440,21 L1440,34 L0,34 Z"
+          fill={paperBg}
+        />
+      </svg>
+    </div>
+  );
+};

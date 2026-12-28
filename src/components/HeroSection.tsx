@@ -14,7 +14,7 @@ import { useInstituteData } from '../context/InstituteDataContext';
 import { submitPublicLead } from '../lib/api';
 import { ModalType } from './Navbar';
 import { HandDrawnUnderline, PartnerWordmark } from './BrandMarks';
-import { HeroAmbientVector } from './VectorIllustrations';
+import { HeroAmbientVector, TornPaperEdge } from './VectorIllustrations';
 import { AnimatedStat } from './MotionPrimitives';
 import { OrigamiBird } from './OrigamiBird';
 
@@ -62,7 +62,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
   return (
     <div id="top">
       {/* Digital Scholar-style High-Conversion Split Hero */}
-      <section className="relative overflow-hidden bg-[#FFFDF6] pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-amber-100/70">
+      <section className="relative overflow-hidden bg-[#FFFDF6] pt-10 pb-14 lg:pt-14 lg:pb-16">
         <HeroAmbientVector />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -265,53 +265,59 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
         </div>
       </section>
 
-      {/* Digital Scholar-style Dark Authority Stats Ticker */}
-      <section className="bg-[#000000] border-y border-neutral-800 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
-            <div className="px-2">
-              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
-                <AnimatedStat target={25000} suffix="+" />
+      {/* Digital Scholar-style Pure Black Torn-Paper Authority Stats Ticker */}
+      <div className="relative">
+        <TornPaperEdge position="top" outerBg="#FFFDF6" paperBg="#000000" />
+        <section className="bg-[#000000] py-8 sm:py-9 relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+              <div className="px-2">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                  <AnimatedStat target={25000} suffix="+" durationMs={1900} delayMs={0} />
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                  {TRUST_STATS[0].label}
+                </div>
               </div>
-              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-                {TRUST_STATS[0].label}
+              <div className="px-2">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                  <AnimatedStat target={4.8} decimals={1} suffix=" / 5" durationMs={1700} delayMs={120} />
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                  {TRUST_STATS[1].label}
+                </div>
               </div>
-            </div>
-            <div className="px-2">
-              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
-                <AnimatedStat target={4.8} decimals={1} suffix=" / 5" />
+              <div className="px-2">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                  <AnimatedStat target={400} suffix="+" durationMs={1800} delayMs={240} />
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                  {TRUST_STATS[2].label}
+                </div>
               </div>
-              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-                {TRUST_STATS[1].label}
+              <div className="px-2">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                  <AnimatedStat target={4.8} decimals={1} prefix="₹" suffix="L" durationMs={1700} delayMs={360} />
+                  {' – '}
+                  <AnimatedStat target={11.2} decimals={1} prefix="₹" suffix="L" durationMs={2000} delayMs={420} />
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                  {TRUST_STATS[3].label}
+                </div>
               </div>
-            </div>
-            <div className="px-2">
-              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
-                <AnimatedStat target={400} suffix="+" />
-              </div>
-              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-                {TRUST_STATS[2].label}
-              </div>
-            </div>
-            <div className="px-2">
-              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
-                {TRUST_STATS[3].value}
-              </div>
-              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-                {TRUST_STATS[3].label}
-              </div>
-            </div>
-            <div className="px-2 col-span-2 md:col-span-1">
-              <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
-                <AnimatedStat target={100} suffix="%" />
-              </div>
-              <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-                {TRUST_STATS[4].label}
+              <div className="px-2 col-span-2 md:col-span-1">
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#FACC15]">
+                  <AnimatedStat target={100} suffix="%" durationMs={1700} delayMs={480} />
+                </div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
+                  {TRUST_STATS[4].label}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <TornPaperEdge position="bottom" outerBg="#F8FAFC" paperBg="#000000" />
+      </div>
 
       {/* Digital Scholar-style Hiring Partners & Media Marquee */}
       <section className="bg-slate-50 border-b border-slate-200/80 py-8 overflow-hidden">

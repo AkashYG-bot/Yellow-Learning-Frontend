@@ -54,25 +54,33 @@ interface AnimatedStatProps {
   suffix?: string;
   decimals?: number;
   durationMs?: number;
+  delayMs?: number;
 }
 
 /**
- * Smooth ease-out counter triggered once when scrolled into view.
+ * Smooth ease-out counter starting from 0 and counting up when scrolled into view.
  */
 export const AnimatedStat: React.FC<AnimatedStatProps> = ({
   target,
   prefix = '',
   suffix = '',
   decimals = 0,
-  durationMs = 1300,
+  durationMs = 1900,
+  delayMs = 0,
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState<string>(
-    `${prefix}${target.toLocaleString('en-IN', {
+  const formatVal = (val: number) =>
+    `${prefix}${val.toLocaleString('en-IN', {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
-    })}${suffix}`
-  );
+    })}${suffix}`;
+
+  const [display, setDisplay] = useState<string>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return formatVal(target);
+    }
+    return formatVal(0);
+  });
   const hasAnimated = useRef(false);
 
   useEffect(() => {
@@ -80,45 +88,57 @@ export const AnimatedStat: React.FC<AnimatedStatProps> = ({
     if (!el) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      setDisplay(formatVal(target));
+      return;
+    }
+
+    let rafId = 0;
+    let delayTimer = 0;
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting && !hasAnimated.current) {
           hasAnimated.current = true;
-          const start = performance.now();
-
-          const tick = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / durationMs, 1);
-            // Smooth ease-out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = target * eased;
-
-            setDisplay(
-              `${prefix}${current.toLocaleString('en-IN', {
-                minimumFractionDigits: decimals,
-                maximumFractionDigits: decimals,
-              })}${suffix}`
-            );
-
-            if (progress < 1) {
-              requestAnimationFrame(tick);
-            }
-          };
-
-          requestAnimationFrame(tick);
           observer.unobserve(el);
+
+          delayTimer = window.setTimeout(() => {
+            const start = performance.now();
+
+            const tick = (now: number) => {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / durationMs, 1);
+              // Silky ease-out quartic curve so the climb is unmistakably visible and smooth
+              const eased = 1 - Math.pow(1 - progress, 4);
+              const current = target * eased;
+
+              setDisplay(formatVal(progress < 1 ? current : target));
+
+              if (progress < 1) {
+                rafId = requestAnimationFrame(tick);
+              }
+            };
+
+            rafId = requestAnimationFrame(tick);
+          }, delayMs);
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.2 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [target, prefix, suffix, decimals, durationMs]);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(delayTimer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [target, prefix, suffix, decimals, durationMs, delayMs]);
 
-  return <span ref={ref}>{display}</span>;
+  return (
+    <span ref={ref} className="tabular-nums">
+      {display}
+    </span>
+  );
 };
 
 /**
