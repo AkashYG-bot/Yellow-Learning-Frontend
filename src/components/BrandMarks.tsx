@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 /**
  * Refined, human-crafted Yellow Learning Brand Mark
@@ -52,56 +52,241 @@ interface ToolStyle {
   fg: string;
   border?: string;
   label: string;
+  logoUrl?: string;
+  fallbackLogoUrl?: string;
   type?: 'adobe' | 'meta' | 'google' | 'ga4' | 'figma' | 'davinci' | 'n8n' | 'text';
 }
 
+const fav = (domain: string) => `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+
 const TOOL_STYLE_MAP: Record<string, ToolStyle> = {
   // Digital Marketing & Analytics
-  'Meta Ads Manager': { bg: '#EBF3FF', fg: '#0866FF', label: 'Meta', type: 'meta' },
-  'Google Ads': { bg: '#FFF7E0', fg: '#1A73E8', label: 'Ads', type: 'google' },
-  'Google Analytics 4': { bg: '#FFF4E5', fg: '#E37400', label: 'GA4', type: 'ga4' },
-  'Google Tag Manager': { bg: '#E8F0FE', fg: '#246FDB', label: 'GTM', type: 'text' },
-  'Looker Studio': { bg: '#E8F0FE', fg: '#4285F4', label: 'LS', type: 'text' },
-  Semrush: { bg: '#FFF0E8', fg: '#FF642D', label: 'SR', type: 'text' },
-  Ahrefs: { bg: '#EEF4FF', fg: '#1A56DB', label: 'ah', type: 'text' },
-  'WordPress + Elementor': { bg: '#EBF5FA', fg: '#21759B', label: 'W', type: 'text' },
-  'Screaming Frog': { bg: '#EAF7EE', fg: '#15803D', label: 'SF', type: 'text' },
-  'Shopify & Amazon Ads': { bg: '#ECFDF3', fg: '#5E8E3E', label: 'S', type: 'text' },
-  'HubSpot CRM': { bg: '#FFF1EC', fg: '#FF7A59', label: 'HS', type: 'text' },
-  'Google Search Console': { bg: '#F1F5F9', fg: '#0F766E', label: 'GSC', type: 'text' },
+  'Meta Ads Manager': {
+    bg: '#EBF3FF',
+    fg: '#0866FF',
+    label: 'Meta',
+    logoUrl: 'https://cdn.simpleicons.org/meta/0866FF',
+    fallbackLogoUrl: fav('meta.com'),
+    type: 'meta',
+  },
+  'Google Ads': {
+    bg: '#FFF7E0',
+    fg: '#1A73E8',
+    label: 'Ads',
+    logoUrl: 'https://cdn.simpleicons.org/googleads/4285F4',
+    fallbackLogoUrl: fav('ads.google.com'),
+    type: 'google',
+  },
+  'Google Analytics 4': {
+    bg: '#FFF4E5',
+    fg: '#E37400',
+    label: 'GA4',
+    logoUrl: 'https://cdn.simpleicons.org/googleanalytics/E37400',
+    fallbackLogoUrl: fav('analytics.google.com'),
+    type: 'ga4',
+  },
+  'Google Tag Manager': {
+    bg: '#E8F0FE',
+    fg: '#246FDB',
+    label: 'GTM',
+    logoUrl: 'https://cdn.simpleicons.org/googletagmanager/246FDB',
+    fallbackLogoUrl: fav('tagmanager.google.com'),
+  },
+  'Looker Studio': {
+    bg: '#E8F0FE',
+    fg: '#4285F4',
+    label: 'LS',
+    logoUrl: 'https://cdn.simpleicons.org/looker/4285F4',
+    fallbackLogoUrl: fav('lookerstudio.google.com'),
+  },
+  Semrush: {
+    bg: '#FFF0E8',
+    fg: '#FF642D',
+    label: 'SR',
+    logoUrl: 'https://cdn.simpleicons.org/semrush/FF642D',
+    fallbackLogoUrl: fav('semrush.com'),
+  },
+  Ahrefs: {
+    bg: '#EEF4FF',
+    fg: '#1A56DB',
+    label: 'ah',
+    logoUrl: fav('ahrefs.com'),
+  },
+  'WordPress + Elementor': {
+    bg: '#EBF5FA',
+    fg: '#21759B',
+    label: 'W',
+    logoUrl: 'https://cdn.simpleicons.org/wordpress/21759B',
+    fallbackLogoUrl: fav('wordpress.org'),
+  },
+  'Screaming Frog': {
+    bg: '#EAF7EE',
+    fg: '#15803D',
+    label: 'SF',
+    logoUrl: fav('screamingfrog.co.uk'),
+  },
+  'Shopify & Amazon Ads': {
+    bg: '#ECFDF3',
+    fg: '#5E8E3E',
+    label: 'S',
+    logoUrl: 'https://cdn.simpleicons.org/shopify/5E8E3E',
+    fallbackLogoUrl: fav('shopify.com'),
+  },
+  'HubSpot CRM': {
+    bg: '#FFF1EC',
+    fg: '#FF7A59',
+    label: 'HS',
+    logoUrl: 'https://cdn.simpleicons.org/hubspot/FF7A59',
+    fallbackLogoUrl: fav('hubspot.com'),
+  },
+  'Google Search Console': {
+    bg: '#EFF6FF',
+    fg: '#458CF5',
+    label: 'GSC',
+    logoUrl: 'https://cdn.simpleicons.org/googlesearchconsole/458CF5',
+    fallbackLogoUrl: fav('search.google.com'),
+  },
 
   // AI Tools & Automation
-  'Claude (Projects)': { bg: '#FDF2EC', fg: '#C96442', label: 'Cl', type: 'text' },
-  'ChatGPT Plus': { bg: '#E8F8F3', fg: '#10A37F', label: 'GPT', type: 'text' },
-  'Google Gemini': { bg: '#EEF2FF', fg: '#4F46E5', label: 'Ge', type: 'text' },
-  n8n: { bg: '#FFF0F3', fg: '#EA4B71', label: 'n8n', type: 'n8n' },
-  'Make.com': { bg: '#F5EEFF', fg: '#6D28D9', label: 'Mk', type: 'text' },
-  'Zapier AI': { bg: '#FFF1EB', fg: '#FF4F00', label: 'Zp', type: 'text' },
-  NotebookLM: { bg: '#F1F5F9', fg: '#000000', label: 'NL', type: 'text' },
-  'Perplexity Pro': { bg: '#ECFEFF', fg: '#0E7490', label: 'Px', type: 'text' },
-  Midjourney: { bg: '#F1F5F9', fg: '#1E293B', label: 'MJ', type: 'text' },
-  HeyGen: { bg: '#F3EEFF', fg: '#6366F1', label: 'HG', type: 'text' },
-  ElevenLabs: { bg: '#F4F4F5', fg: '#18181B', label: 'II', type: 'text' },
-  'Adobe Firefly': { bg: '#FFF0EC', fg: '#E11D48', label: 'Ff', type: 'adobe' },
+  'Claude (Projects)': {
+    bg: '#FDF2EC',
+    fg: '#D97757',
+    label: 'Cl',
+    logoUrl: 'https://cdn.simpleicons.org/claude/D97757',
+    fallbackLogoUrl: fav('claude.ai'),
+  },
+  'ChatGPT Plus': {
+    bg: '#E8F8F3',
+    fg: '#10A37F',
+    label: 'GPT',
+    logoUrl: 'https://cdn.simpleicons.org/openai/10A37F',
+    fallbackLogoUrl: fav('chatgpt.com'),
+  },
+  'Google Gemini': {
+    bg: '#EEF2FF',
+    fg: '#4E75F6',
+    label: 'Ge',
+    logoUrl: 'https://cdn.simpleicons.org/googlegemini/4E75F6',
+    fallbackLogoUrl: fav('gemini.google.com'),
+  },
+  n8n: {
+    bg: '#FFF0F3',
+    fg: '#EA4B71',
+    label: 'n8n',
+    logoUrl: 'https://cdn.simpleicons.org/n8n/EA4B71',
+    fallbackLogoUrl: fav('n8n.io'),
+    type: 'n8n',
+  },
+  'Make.com': {
+    bg: '#F5EEFF',
+    fg: '#6D00CC',
+    label: 'Mk',
+    logoUrl: 'https://cdn.simpleicons.org/make/6D00CC',
+    fallbackLogoUrl: fav('make.com'),
+  },
+  'Zapier AI': {
+    bg: '#FFF1EB',
+    fg: '#FF4F00',
+    label: 'Zp',
+    logoUrl: 'https://cdn.simpleicons.org/zapier/FF4F00',
+    fallbackLogoUrl: fav('zapier.com'),
+  },
+  NotebookLM: {
+    bg: '#F1F5F9',
+    fg: '#000000',
+    label: 'NL',
+    logoUrl: 'https://cdn.simpleicons.org/notebooklm/000000',
+    fallbackLogoUrl: fav('notebooklm.google.com'),
+  },
+  'Perplexity Pro': {
+    bg: '#ECFEFF',
+    fg: '#1FB8CD',
+    label: 'Px',
+    logoUrl: 'https://cdn.simpleicons.org/perplexity/1FB8CD',
+    fallbackLogoUrl: fav('perplexity.ai'),
+  },
+  Midjourney: {
+    bg: '#F1F5F9',
+    fg: '#1E293B',
+    label: 'MJ',
+    logoUrl: fav('midjourney.com'),
+  },
+  HeyGen: {
+    bg: '#F3EEFF',
+    fg: '#6366F1',
+    label: 'HG',
+    logoUrl: fav('heygen.com'),
+  },
+  ElevenLabs: {
+    bg: '#F4F4F5',
+    fg: '#000000',
+    label: 'II',
+    logoUrl: 'https://cdn.simpleicons.org/elevenlabs/000000',
+    fallbackLogoUrl: fav('elevenlabs.io'),
+  },
+  'Adobe Firefly': {
+    bg: '#FFF0EC',
+    fg: '#E11D48',
+    label: 'Ff',
+    logoUrl: fav('firefly.adobe.com'),
+  },
 
-  // Graphic Designing (Authentic Adobe CC tile colors)
+  // Graphic Designing (Authentic Adobe CC official product tiles + official brand logos)
   'Adobe Photoshop': { bg: '#001E36', fg: '#31A8FF', border: '#31A8FF', label: 'Ps', type: 'adobe' },
   'Adobe Illustrator': { bg: '#330000', fg: '#FF9A00', border: '#FF9A00', label: 'Ai', type: 'adobe' },
   'Adobe InDesign': { bg: '#49021F', fg: '#FF3366', border: '#FF3366', label: 'Id', type: 'adobe' },
   Figma: { bg: '#1E1E1E', fg: '#FFFFFF', label: 'Fg', type: 'figma' },
-  CorelDRAW: { bg: '#ECFDF3', fg: '#16A34A', label: 'CD', type: 'text' },
-  'Canva Pro': { bg: '#E6F9FA', fg: '#0097A7', label: 'Ca', type: 'text' },
-  Behance: { bg: '#0057FF', fg: '#FFFFFF', label: 'Bē', type: 'text' },
+  CorelDRAW: {
+    bg: '#ECFDF3',
+    fg: '#16A34A',
+    label: 'CD',
+    logoUrl: fav('coreldraw.com'),
+  },
+  'Canva Pro': {
+    bg: '#E6F9FA',
+    fg: '#00C4CC',
+    label: 'Ca',
+    logoUrl: 'https://cdn.simpleicons.org/canva/00C4CC',
+    fallbackLogoUrl: fav('canva.com'),
+  },
+  Behance: {
+    bg: '#EEF4FF',
+    fg: '#0057FF',
+    label: 'Bē',
+    logoUrl: 'https://cdn.simpleicons.org/behance/0057FF',
+    fallbackLogoUrl: fav('behance.net'),
+  },
 
   // Video Editing & Motion
   'Adobe Premiere Pro': { bg: '#00005B', fg: '#9999FF', border: '#9999FF', label: 'Pr', type: 'adobe' },
   'Adobe After Effects': { bg: '#00005B', fg: '#9999FF', border: '#9999FF', label: 'Ae', type: 'adobe' },
-  'DaVinci Resolve': { bg: '#111827', fg: '#FFFFFF', label: 'DR', type: 'davinci' },
+  'DaVinci Resolve': { bg: '#000000', fg: '#FFFFFF', label: 'DR', type: 'davinci' },
   'Adobe Audition': { bg: '#00005B', fg: '#9999FF', border: '#9999FF', label: 'Au', type: 'adobe' },
-  'CapCut Pro': { bg: '#111827', fg: '#FFFFFF', label: 'CC', type: 'text' },
-  'Frame.io': { bg: '#EEF2FF', fg: '#4F46E5', label: 'Fr', type: 'text' },
-  Descript: { bg: '#EFF6FF', fg: '#2563EB', label: 'Ds', type: 'text' },
-  'Envato & Artlist': { bg: '#FFFBEB', fg: '#B45309', label: 'EA', type: 'text' },
+  'CapCut Pro': {
+    bg: '#F4F4F5',
+    fg: '#000000',
+    label: 'CC',
+    logoUrl: fav('capcut.com'),
+  },
+  'Frame.io': {
+    bg: '#EEF2FF',
+    fg: '#4F46E5',
+    label: 'Fr',
+    logoUrl: fav('frame.io'),
+  },
+  Descript: {
+    bg: '#EFF6FF',
+    fg: '#2563EB',
+    label: 'Ds',
+    logoUrl: fav('descript.com'),
+  },
+  'Envato & Artlist': {
+    bg: '#F0FDF4',
+    fg: '#81B441',
+    label: 'EA',
+    logoUrl: 'https://cdn.simpleicons.org/envato/81B441',
+    fallbackLogoUrl: fav('envato.com'),
+  },
 };
 
 export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
@@ -111,6 +296,9 @@ export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
     label: name.slice(0, 2).toUpperCase(),
     type: 'text',
   };
+
+  const [imgSrc, setImgSrc] = useState<string | undefined>(style.logoUrl);
+  const [imgFailed, setImgFailed] = useState(false);
 
   if (style.type === 'adobe') {
     return (
@@ -124,6 +312,64 @@ export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
         aria-hidden="true"
       >
         {style.label}
+      </div>
+    );
+  }
+
+  if (style.type === 'figma') {
+    return (
+      <div
+        className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+        style={{ backgroundColor: style.bg }}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 20 28" className="w-4 h-6" fill="none">
+          <circle cx="13.5" cy="14" r="3.5" fill="#1ABCFE" />
+          <path d="M3 7C3 5.07 4.57 3.5 6.5 3.5H10V10.5H6.5C4.57 10.5 3 8.93 3 7Z" fill="#F24E1E" />
+          <path d="M10 3.5H13.5C15.43 3.5 17 5.07 17 7C17 8.93 15.43 10.5 13.5 10.5H10V3.5Z" fill="#FF7262" />
+          <path d="M3 14C3 12.07 4.57 10.5 6.5 10.5H10V17.5H6.5C4.57 17.5 3 15.93 3 14Z" fill="#A259FF" />
+          <path d="M3 21C3 19.07 4.57 17.5 6.5 17.5H10V21C10 22.93 8.43 24.5 6.5 24.5C4.57 24.5 3 22.93 3 21Z" fill="#0ACF83" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (style.type === 'davinci') {
+    return (
+      <div
+        className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+        style={{ backgroundColor: style.bg }}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+          <circle cx="12" cy="7.5" r="3.6" fill="#3B82F6" />
+          <circle cx="7.8" cy="15.2" r="3.6" fill="#EF4444" />
+          <circle cx="16.2" cy="15.2" r="3.6" fill="#22C55E" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (imgSrc && !imgFailed) {
+    return (
+      <div
+        className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border border-black/5 p-2"
+        style={{ backgroundColor: style.bg }}
+        aria-hidden="true"
+      >
+        <img
+          src={imgSrc}
+          alt=""
+          loading="lazy"
+          className="w-full h-full object-contain"
+          onError={() => {
+            if (style.fallbackLogoUrl && imgSrc !== style.fallbackLogoUrl) {
+              setImgSrc(style.fallbackLogoUrl);
+            } else {
+              setImgFailed(true);
+            }
+          }}
+        />
       </div>
     );
   }
@@ -175,40 +421,6 @@ export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
           <rect x="4" y="14" width="4" height="6" rx="2" fill="#F9AB00" />
           <rect x="10" y="9" width="4" height="11" rx="2" fill="#E37400" />
           <rect x="16" y="4" width="4" height="16" rx="2" fill="#E37400" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (style.type === 'figma') {
-    return (
-      <div
-        className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-        style={{ backgroundColor: style.bg }}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 20 28" className="w-4 h-6" fill="none">
-          <circle cx="13.5" cy="14" r="3.5" fill="#1ABCFE" />
-          <path d="M3 7C3 5.07 4.57 3.5 6.5 3.5H10V10.5H6.5C4.57 10.5 3 8.93 3 7Z" fill="#F24E1E" />
-          <path d="M10 3.5H13.5C15.43 3.5 17 5.07 17 7C17 8.93 15.43 10.5 13.5 10.5H10V3.5Z" fill="#FF7262" />
-          <path d="M3 14C3 12.07 4.57 10.5 6.5 10.5H10V17.5H6.5C4.57 17.5 3 15.93 3 14Z" fill="#A259FF" />
-          <path d="M3 21C3 19.07 4.57 17.5 6.5 17.5H10V21C10 22.93 8.43 24.5 6.5 24.5C4.57 24.5 3 22.93 3 21Z" fill="#0ACF83" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (style.type === 'davinci') {
-    return (
-      <div
-        className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-        style={{ backgroundColor: style.bg }}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
-          <circle cx="12" cy="7.5" r="3.6" fill="#3B82F6" />
-          <circle cx="7.8" cy="15.2" r="3.6" fill="#EF4444" />
-          <circle cx="16.2" cy="15.2" r="3.6" fill="#22C55E" />
         </svg>
       </div>
     );
