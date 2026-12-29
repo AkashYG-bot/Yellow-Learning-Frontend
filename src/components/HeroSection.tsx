@@ -17,6 +17,7 @@ import { HandDrawnUnderline, PartnerWordmark } from './BrandMarks';
 import { HeroAmbientVector, TornPaperEdge } from './VectorIllustrations';
 import { AnimatedStat } from './MotionPrimitives';
 import { OrigamiBird } from './OrigamiBird';
+import { LazyImage } from './SkeletonPrimitives';
 
 interface HeroSectionProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -163,10 +164,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenModal }) => {
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-[#000000]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <img
+                  <LazyImage
                     src="/images/hero-studio.jpg"
                     alt="Yellow Learning learners collaborating with a mentor inside a modern agency-style studio"
+                    wrapperClassName="w-full h-full"
                     className="w-full h-full object-cover"
+                    priority
+                    dark
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/25 to-transparent" />
 

@@ -21,6 +21,7 @@ import {
   SectionWave,
 } from './VectorIllustrations';
 import { AnimatedStat, Reveal } from './MotionPrimitives';
+import { LazyImage } from './SkeletonPrimitives';
 
 interface SocialProofSectionsProps {
   onOpenModal: (type: ModalType, preselectedCourse?: CourseId) => void;
@@ -200,14 +201,13 @@ export const SocialProofSections: React.FC<SocialProofSectionsProps> = ({
                 className="h-full rounded-2xl bg-black border border-neutral-800 hover:border-amber-400/60 hover:-translate-y-1 overflow-hidden transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-square w-full overflow-hidden bg-black">
-                    <img
-                      src={mentor.photo}
-                      alt={`${mentor.name} — ${mentor.role} at Yellow Learning`}
-                      className="w-full h-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
+                  <LazyImage
+                    src={mentor.photo}
+                    alt={`${mentor.name} — ${mentor.role} at Yellow Learning`}
+                    wrapperClassName="aspect-square w-full bg-black"
+                    className="w-full h-full object-cover object-top"
+                    dark
+                  />
                   <div className="p-5 pb-3">
                     <h3 className="font-display font-bold text-lg text-white">{mentor.name}</h3>
                     <div className="text-xs font-bold text-amber-400 mt-0.5">{mentor.role}</div>

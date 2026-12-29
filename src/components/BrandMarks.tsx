@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 /**
  * Refined, human-crafted Yellow Learning Brand Mark
@@ -299,6 +299,13 @@ export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
 
   const [imgSrc, setImgSrc] = useState<string | undefined>(style.logoUrl);
   const [imgFailed, setImgFailed] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+
+  useEffect(() => {
+    setImgSrc(style.logoUrl);
+    setImgFailed(false);
+    setImgLoaded(false);
+  }, [style.logoUrl]);
 
   if (style.type === 'adobe') {
     return (
@@ -353,15 +360,20 @@ export const ToolBrandBadge: React.FC<{ name: string }> = ({ name }) => {
   if (imgSrc && !imgFailed) {
     return (
       <div
-        className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border border-black/5 p-2"
+        className="relative w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border border-black/5 p-2 overflow-hidden"
         style={{ backgroundColor: style.bg }}
         aria-hidden="true"
       >
+        {!imgLoaded && <div className="absolute inset-0 skeleton-shimmer" />}
         <img
           src={imgSrc}
           alt=""
           loading="lazy"
-          className="w-full h-full object-contain"
+          decoding="async"
+          onLoad={() => setImgLoaded(true)}
+          className={`w-full h-full object-contain transition-opacity duration-300 ${
+            imgLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
           onError={() => {
             if (style.fallbackLogoUrl && imgSrc !== style.fallbackLogoUrl) {
               setImgSrc(style.fallbackLogoUrl);

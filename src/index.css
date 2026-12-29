@@ -104,6 +104,27 @@
   }
 }
 
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(90deg, #111111 25%, #222222 37%, #111111 63%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}
+
 /* Bird flight is driven smoothly via 60fps requestAnimationFrame SVG path motion */
 
 .animate-marquee {
@@ -187,7 +208,9 @@
   .animate-soft-pulse,
   .animate-playhead,
   .animate-dash-flow,
-  .animate-modal-in {
+  .animate-modal-in,
+  .skeleton-shimmer,
+  .skeleton-shimmer-dark {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }

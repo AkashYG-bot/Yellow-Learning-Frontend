@@ -17,6 +17,7 @@ import { ModalType } from './Navbar';
 import { ToolBrandBadge, YellowLearningLogoMark } from './BrandMarks';
 import { SectionWave } from './VectorIllustrations';
 import { Reveal } from './MotionPrimitives';
+import { LazyImage } from './SkeletonPrimitives';
 
 interface AgencyModelAndCurriculumProps {
   selectedCourseId: CourseId;
@@ -68,10 +69,12 @@ export const AgencyModelAndCurriculum: React.FC<AgencyModelAndCurriculumProps> =
               </p>
 
               <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-                <img
+                <LazyImage
                   src="/images/war-room.jpg"
                   alt="Students pitching digital campaigns inside a Yellow Learning agency pod classroom"
-                  className="w-full aspect-[16/10] object-cover"
+                  wrapperClassName="w-full aspect-[16/10]"
+                  className="w-full h-full object-cover"
+                  dark
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
